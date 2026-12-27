@@ -1,0 +1,110 @@
+// Run (needs Java): npx firebase-tools@13 emulators:exec --only firestore --project demo-lahiru "node --test firestore.rules.test.mjs"
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { initializeApp, deleteApp } from 'firebase/app';
+import {
+  getFirestore, connectFirestoreEmulator, setLogLevel, doc, collection, query, orderBy,
+  getDoc, getDocs, setDoc, addDoc, updateDoc, deleteDoc, serverTimestamp, increment,
+} from 'firebase/firestore';
+
+const [host, port] = (process.env.FIRESTORE_EMULATOR_HOST || '').split(':');
+assert.ok(host && port, 'Run this through the Firestore emulator, never against production');
+setLogLevel('silent');
+
+const projectId = 'demo-lahiru';
+const apps = [];
+const as = (uid) => {
+  const app = initializeApp({ projectId }, uid || 'public');
+  apps.push(app);
+  const db = getFirestore(app);
+  connectFirestoreEmulator(db, host, Number(port), uid ? { mockUserToken: { sub: uid, email: 'ravindu@lahiruenterprises.com' } } : {});
+  return db;
+};
+const ok = (p) => p;
+const denied = (p) => assert.rejects(p, { code: 'permission-denied' });
+
+// "Bearer owner" skips the rules, in the emulator only.
+const seedUser = async (uid, role, permissions = []) => {
+  const res = await fetch(`http://${host}:${port}/v1/projects/${projectId}/databases/(default)/documents/users/${uid}`, {
+    method: 'PATCH',
+    headers: { Authorization: 'Bearer owner', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ fields: {
+      role: { stringValue: role },
+      permissions: { arrayValue: { values: permissions.map((p) => ({ stringValue: p })) } },
+    } }),
+  });
+  assert.equal(res.status, 200);
+};
+
+const today = new Date().toISOString().split('T')[0];
+const visit = (device, by = 1) => ({ date: today, visitors: increment(by), devices: { [device]: increment(by) } });
+const review = (over = {}) => ({ name: 'Nimal', business: '', location: 'Kandy', rating: 5, content: 'Good machine', createdAt: serverTimestamp(), visible: true, ...over });
+const click = (over = {}) => ({
+  createdAt: serverTimestamp(),
+  source: { page: 'hero_section', device: 'mobile', referrer: 'Direct' },
+  service: { type: 'Hero CTA' },
+  customer: { language: 'en' },
+  ...over,
+});
+
+let pub, admin, editor, usersEditor, stranger;
+before(async () => {
+  await seedUser('admin', 'admin');
+  await seedUser('editor', 'editor', ['dashboard', 'reviews']);
+  await seedUser('usersEditor', 'editor', ['users']);
+  [pub, admin, editor, usersEditor, stranger] = [null, 'admin', 'editor', 'usersEditor', 'stranger'].map(as);
+});
+after(() => Promise.all(apps.map(deleteApp)));
+
+test('visitors can count one visit at a time, today only', async () => {
+  await ok(setDoc(doc(pub, 'daily_stats', today), visit('mobile'), { merge: true }));
+  await ok(setDoc(doc(pub, 'daily_stats', today), visit('desktop'), { merge: true }));
+  await denied(setDoc(doc(pub, 'daily_stats', today), visit('mobile', 50), { merge: true }));
+  await denied(setDoc(doc(pub, 'daily_stats', '2020-01-01'), { ...visit('mobile'), date: '2020-01-01' }, { merge: true }));
+  await denied(getDoc(doc(pub, 'daily_stats', today)));
+});
+
+test('visitors can submit valid reviews and clicks only', async () => {
+  await ok(addDoc(collection(pub, 'reviews'), review()));
+  await denied(addDoc(collection(pub, 'reviews'), review({ rating: 9 })));
+  await denied(addDoc(collection(pub, 'reviews'), review({ content: 'x'.repeat(2001) })));
+  await denied(addDoc(collection(pub, 'reviews'), review({ role: 'admin' })));
+  await ok(getDocs(query(collection(pub, 'reviews'), orderBy('createdAt', 'desc'))));
+  await ok(addDoc(collection(pub, 'inquiries'), click()));
+  await denied(addDoc(collection(pub, 'inquiries'), click({ extra: 1 })));
+  await denied(getDocs(collection(pub, 'inquiries')));
+});
+
+test('visitors can read settings but not change them', async () => {
+  await ok(getDoc(doc(pub, 'settings', 'general')));
+  await denied(setDoc(doc(pub, 'settings', 'general'), { whatsappNumber: '1' }));
+});
+
+test('a signed-up stranger with an admin email gets nothing', async () => {
+  await ok(getDoc(doc(stranger, 'users', 'stranger')));
+  await denied(setDoc(doc(stranger, 'users', 'stranger'), { role: 'admin' }));
+  await denied(getDocs(collection(stranger, 'users')));
+  await denied(getDocs(collection(stranger, 'inquiries')));
+  await denied(setDoc(doc(stranger, 'settings', 'general'), { whatsappNumber: '1' }));
+});
+
+test('editors get their modules and cannot promote themselves', async () => {
+  await ok(getDocs(collection(editor, 'inquiries')));
+  await ok(getDocs(collection(editor, 'daily_stats')));
+  await denied(setDoc(doc(editor, 'settings', 'general'), { whatsappNumber: '1' }));
+  await ok(updateDoc(doc(editor, 'users', 'editor'), { displayName: 'Ed' }));
+  await denied(updateDoc(doc(editor, 'users', 'editor'), { role: 'admin' }));
+  await ok(getDocs(collection(usersEditor, 'users')));
+  await denied(updateDoc(doc(usersEditor, 'users', 'usersEditor'), { role: 'admin' }));
+});
+
+test('admins can manage everything the panel needs', async () => {
+  await ok(setDoc(doc(admin, 'settings', 'general'), { whatsappNumber: '94772227556' }));
+  await ok(setDoc(doc(admin, 'users', 'new'), { role: 'editor', permissions: [] }));
+  await ok(deleteDoc(doc(admin, 'users', 'new')));
+  const added = await addDoc(collection(admin, 'reviews'), { name: 'A', rating: 5, comment: 'Hi', role: 'Customer', createdAt: serverTimestamp(), isVisible: true });
+  await ok(updateDoc(added, { isVisible: false }));
+  await ok(deleteDoc(added));
+  const clicks = await getDocs(collection(admin, 'inquiries'));
+  await ok(deleteDoc(clicks.docs[0].ref));
+});

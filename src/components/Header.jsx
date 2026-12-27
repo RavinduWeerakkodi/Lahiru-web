@@ -40,12 +40,12 @@ const Header = () => {
       }`}
     >
       <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-20">
+        <div className="flex items-center justify-between h-16 md:h-20">
           <motion.div
             whileHover={{ scale: 1.05 }}
             className="flex items-center gap-3"
           >
-            <img src="/logo.svg" alt="Lahiru Enterprises" className="h-12 w-auto object-contain rounded-lg" />
+            <img src="/logo.svg" alt="Lahiru Enterprises" className="h-10 md:h-12 w-auto object-contain rounded-lg" />
             <div>
               <h2 className="font-poppins font-bold text-[#8B0000] text-lg leading-tight">
                 Lahiru Enterprises
@@ -59,10 +59,10 @@ const Header = () => {
               <button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
-                className="text-gray-700 hover:text-[#8B0000] font-medium transition-colors relative group"
+                className="text-gray-700 hover:text-[#8B0000] font-medium transition-colors relative group min-h-[44px]"
               >
                 {item.label}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#8B0000] transition-all group-hover:w-full"></span>
+                <span className="absolute bottom-1 left-0 w-0 h-0.5 bg-[#8B0000] transition-all group-hover:w-full"></span>
               </button>
             ))}
           </nav>
@@ -71,6 +71,8 @@ const Header = () => {
             variant="ghost"
             size="icon"
             className="md:hidden"
+            aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isMobileMenuOpen}
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             {isMobileMenuOpen ? <X /> : <Menu />}

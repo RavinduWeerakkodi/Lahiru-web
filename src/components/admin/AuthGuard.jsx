@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { onAuthStateChanged } from "firebase/auth";
 import { auth, db } from "@/lib/firebase";
 import { useNavigate, useLocation } from "react-router-dom";
-import { collection, query, where, limit, getDocs, onSnapshot } from "firebase/firestore";
+import { doc, onSnapshot } from "firebase/firestore";
 
 export default function AuthGuard({ children }) {
     const [loading, setLoading] = useState(true);
@@ -52,25 +52,10 @@ export default function AuthGuard({ children }) {
 
         const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
             if (currentUser) {
-                // 1. Check for hardcoded superadmin bypass
-                const userEmail = currentUser.email ? currentUser.email.toLowerCase() : "";
-                if (userEmail === "ravinduweerakkodi.rw@gmail.com" || userEmail === "ravindu@lahiruenterprises.com") {
-                    if (location.pathname === "/admin/login") navigate("/admin");
-                    setUser(currentUser);
-                    setLoading(false);
-                    return;
-                }
-
-                // 2. Real-time Check Firestore for existence
+                // Access depends on users/{uid}, the same record firestore.rules checks
                 try {
-                    // We need to find the user doc by email first since we might not have doc ID = uid in legacy data
-                    // However, we are making a constraint that email is unique.
-                    const userQ = query(collection(db, "users"), where("email", "==", currentUser.email), limit(1));
-
-                    // Initial check and setup real-time listener
-                    // Note: onSnapshot with query works for this.
-                    userUnsubscribe = onSnapshot(userQ, async (snapshot) => {
-                        if (snapshot.empty) {
+                    userUnsubscribe = onSnapshot(doc(db, "users", currentUser.uid), async (snapshot) => {
+                        if (!snapshot.exists()) {
                             console.log("User document not found or deleted. Signing out.");
                             await auth.signOut();
                             setUser(null);

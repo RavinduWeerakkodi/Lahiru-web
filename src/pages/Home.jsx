@@ -24,7 +24,6 @@ function Home() {
                 <meta property="og:title" content="Murukku Machine Sri Lanka | Industrial Food Machinery Manufacturers" />
                 <meta property="og:description" content="Leading manufacturer of Murukku making machines and food processing machinery in Sri Lanka. 15+ years of trust, custom solutions, and island-wide support." />
                 <meta property="og:type" content="business.business" />
-                <meta property="og:url" content="https://lahiruenterprises.netlify.app/" />
                 <meta name="twitter:card" content="summary_large_image" />
                 <meta name="twitter:title" content="Murukku Machine Sri Lanka | Industrial Food Machinery Manufacturers" />
                 <meta name="twitter:description" content="Leading manufacturer of Murukku making machines and food processing machinery in Sri Lanka. 15+ years of trust, custom solutions, and island-wide support." />
@@ -44,7 +43,6 @@ function Home() {
                         },
                         "telephone": "0772227556",
                         "email": "lahiruenterprice@gmail.com",
-                        "url": "https://lahiruenterprises.netlify.app/",
                         "sameAs": ["https://www.facebook.com/LahiruEnterprises"],
                         "priceRange": "$$$"
                     })}

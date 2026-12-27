@@ -27,3 +27,9 @@ yarn-error.log*
 
 # Vite
 *.local
+
+# Firebase admin keys and emulator logs
+*service-account*.json
+*serviceAccount*.json
+*-firebase-adminsdk-*.json
+*-debug.log

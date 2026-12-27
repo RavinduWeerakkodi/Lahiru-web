@@ -1,84 +1,69 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Award, Users, Wrench, TrendingUp } from 'lucide-react';
+import { Check } from 'lucide-react';
 
 const About = () => {
-  const stats = [
-    { icon: Award, label: 'Years of Excellence', value: '15+' },
-    { icon: Users, label: 'Happy Clients', value: '300+' },
-    { icon: Wrench, label: 'Machines Delivered', value: '500+' },
-    { icon: TrendingUp, label: 'Customer Satisfaction', value: '98%' }
+  const capabilities = [
+    'Semi-automatic and fully automatic machines for murukku, mixture, and sev in different shapes and sizes',
+    'Custom oil fryers, dough mixers, and packaging support equipment',
+    'Food-grade stainless steel for hygiene, durability, and compliance with safety standards, with fryers also available in mild steel'
   ];
 
-  return (
-    <section id="about" className="py-20 bg-gray-50">
-      <div className="container mx-auto px-4">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="font-poppins font-bold text-4xl md:text-5xl text-gray-900 mb-4">
-            About <span className="text-[#8B0000]">Lahiru Enterprises</span>
-          </h2>
-          <div className="w-24 h-1 bg-[#8B0000] mx-auto"></div>
-        </motion.div>
+  const stats = [
+    { label: 'Years of Excellence', value: '15+' },
+    { label: 'Happy Clients', value: '300+' },
+    { label: 'Machines Delivered', value: '500+' },
+    { label: 'Customer Satisfaction', value: '100%' }
+  ];
 
-        <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
+  const fadeUp = {
+    initial: { opacity: 0, y: 20 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true },
+    transition: { duration: 0.6 }
+  };
+
+  return (
+    <section id="about" className="py-12 md:py-16 lg:py-10 bg-gray-50">
+      <div className="container mx-auto px-4">
+        <div className="grid lg:grid-cols-[4fr_5fr] gap-8 lg:gap-16 items-center">
+          <motion.div {...fadeUp}>
+            <h2 className="font-poppins font-bold text-2xl md:text-4xl text-gray-900 mb-4">
+              About <span className="text-[#8B0000]">Lahiru Enterprises</span>
+            </h2>
+            <div className="w-24 h-1 bg-[#8B0000] mb-6"></div>
+
+            <p className="text-gray-700 text-base md:text-lg leading-relaxed">
+              For over 15 years, we have built murukku making machines and other food processing machinery in Sri Lanka. From our Pethiyagoda facility, we help local entrepreneurs increase productivity and grow from home-based operations to industrial production, while keeping the authentic taste of traditional snacks.
+            </p>
+
+            <ul className="mt-6 border-t border-gray-200 divide-y divide-gray-200">
+              {capabilities.map((capability) => (
+                <li key={capability} className="flex gap-3 py-3 text-base text-gray-900">
+                  <Check aria-hidden="true" className="w-5 h-5 mt-0.5 shrink-0 text-[#8B0000]" />
+                  {capability}
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+
+          <motion.div {...fadeUp} className="lg:order-first">
             <img
-              src="/about-machine"
-              alt="Lahiru Enterprises manufacturing facility"
-              className="rounded-2xl shadow-xl w-full"
+              src="/about-machine.webp"
+              alt="Stainless steel deep fryer with unloader, frying murukku, by Lahiru Enterprises"
+              className="rounded-2xl w-full aspect-[4/3] object-cover object-[center_75%]"
             />
           </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="space-y-6"
-          >
-            <h3 className="font-poppins font-bold text-3xl text-gray-900">
-              Leading Manufacturer of Food Processing Equipment
-            </h3>
-
-            <p className="text-gray-700 text-lg leading-relaxed">
-              Lahiru Enterprises stands as a pioneer in the Sri Lankan engineering landscape, specializing in high-performance food processing machinery. With over 15 years of dedicated experience, we have mastered the art of manufacturing robust <strong>Murukku making machines</strong> that cater to the evolving needs of the local food industry. Located in Pethiyagoda, our facility combines traditional engineering values with modern technology to produce equipment that stands the test of time. We believe in empowering local entrepreneurs by providing machinery that increases productivity while maintaining the authentic taste of traditional snacks. Our commitment goes beyond manufacturing; we build lasting partnerships with our clients, helping them scale their businesses from home-based operations to industrial powerhouses.
-            </p>
-
-            <p className="text-gray-700 text-lg leading-relaxed">
-              We offer a diverse range of <strong>snack processing machines</strong> designed to meet various production requirements. Our flagship <strong>industrial Murukku machine</strong> series features semi-automatic and fully automatic models, capable of producing different shapes and sizes of Murukku, Mixture, and Sev. Beyond Murukku, our expertise extends to custom <strong>food processing machinery in Sri Lanka</strong>, including oil fryers, dough mixers, and packaging support equipment. Every machine is built with food-grade stainless steel to ensure hygiene, durability, and compliance with safety standards, making them the ideal choice for quality-conscious manufacturers.
-            </p>
-          </motion.div>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-          {stats.map((stat, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-xl transition-shadow"
-            >
-              <stat.icon className="w-12 h-12 text-[#8B0000] mx-auto mb-4" />
-              <p className="font-poppins font-bold text-3xl text-gray-900 mb-2">
-                {stat.value}
-              </p>
-              <p className="text-gray-600 font-medium">{stat.label}</p>
-            </motion.div>
+        <motion.dl {...fadeUp} className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-6 mt-8">
+          {stats.map((stat) => (
+            <div key={stat.label} className="flex flex-col-reverse justify-end border-l-2 border-[#8B0000] pl-4">
+              <dt className="text-gray-600 text-sm md:text-base">{stat.label}</dt>
+              <dd className="font-poppins font-bold text-2xl md:text-3xl text-gray-900">{stat.value}</dd>
+            </div>
           ))}
-        </div>
+        </motion.dl>
       </div>
     </section>
   );

@@ -1,8 +1,8 @@
 
 import { useState } from "react";
-import { signInWithEmailAndPassword, createUserWithEmailAndPassword, setPersistence, browserSessionPersistence } from "firebase/auth";
+import { signInWithEmailAndPassword, signOut, setPersistence, browserSessionPersistence } from "firebase/auth";
 import { auth, db } from "@/lib/firebase";
-import { doc, setDoc, serverTimestamp } from "firebase/firestore";
+import { doc, getDoc } from "firebase/firestore";
 import { useNavigate } from "react-router-dom";
 
 export default function Login() {
@@ -21,31 +21,16 @@ export default function Login() {
 
         try {
             await setPersistence(auth, browserSessionPersistence);
-            await signInWithEmailAndPassword(auth, cleanEmail, password);
+            const { user } = await signInWithEmailAndPassword(auth, cleanEmail, password);
+            const profile = await getDoc(doc(db, "users", user.uid));
+            if (!profile.exists()) {
+                await signOut(auth);
+                setError("This account has no admin access. Ask an admin to add you.");
+                return;
+            }
             navigate("/admin");
         } catch (err) {
             console.error("Login error:", err);
-
-            // Auto-provision superadmin account if not created yet in Firebase Auth
-            const lowerEmail = cleanEmail.toLowerCase();
-            const isAllowedAutoProvision = lowerEmail === "ravinduweerakkodi.rw@gmail.com" || lowerEmail === "ravindu@lahiruenterprises.com";
-            const isUserNotFound = err.code === "auth/user-not-found" || err.code === "auth/invalid-credential";
-
-            if (isAllowedAutoProvision && isUserNotFound) {
-                try {
-                    const userCred = await createUserWithEmailAndPassword(auth, cleanEmail, password);
-                    await setDoc(doc(db, "users", userCred.user.uid), {
-                        displayName: "Ravindu",
-                        email: cleanEmail,
-                        role: "admin",
-                        createdAt: serverTimestamp()
-                    });
-                    navigate("/admin");
-                    return;
-                } catch (createErr) {
-                    console.error("Auto-provision error:", createErr);
-                }
-            }
 
             if (err.code === "auth/wrong-password") {
                 setError("Incorrect password. Please check and try again.");

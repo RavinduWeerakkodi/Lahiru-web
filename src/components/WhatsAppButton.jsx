@@ -1,6 +1,6 @@
 import React from 'react';
 import { trackWhatsAppClick } from '@/lib/tracking';
-import { MessageCircle } from 'lucide-react';
+import { FaWhatsapp } from 'react-icons/fa';
 import { motion } from 'framer-motion';
 import { useSettings } from '@/context/SettingsContext';
 
@@ -22,7 +22,7 @@ const WhatsAppButton = () => {
       className="fixed bottom-6 right-6 z-50 bg-[#25D366] hover:bg-[#20BD5A] text-white rounded-full p-4 shadow-2xl transition-colors"
       aria-label="Contact us on WhatsApp"
     >
-      <MessageCircle className="w-8 h-8" />
+      <FaWhatsapp aria-hidden="true" className="w-8 h-8" />
       <motion.span
         animate={{ scale: [1, 1.2, 1] }}
         transition={{ repeat: Infinity, duration: 2 }}

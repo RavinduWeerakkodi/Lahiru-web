@@ -32,25 +32,25 @@ const WhyChooseUs = () => {
   ];
 
   return (
-    <section className="py-20 bg-gray-50">
+    <section className="py-12 md:py-20 bg-gray-50">
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-8 md:mb-12"
         >
-          <h2 className="font-poppins font-bold text-4xl md:text-5xl text-gray-900 mb-4">
+          <h2 className="font-poppins font-bold text-2xl md:text-4xl text-gray-900 mb-4">
             Why Choose <span className="text-[#8B0000]">Lahiru Enterprises</span>
           </h2>
-          <div className="w-24 h-1 bg-[#8B0000] mx-auto mb-6"></div>
-          <p className="text-gray-600 text-lg max-w-3xl mx-auto">
+          <div className="w-24 h-1 bg-[#8B0000] mx-auto mb-4"></div>
+          <p className="text-gray-600 text-base md:text-lg max-w-3xl mx-auto">
             We're committed to delivering excellence in every aspect of our business
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8">
           {reasons.slice(0, 3).map((reason, index) => (
             <motion.div
               key={index}
@@ -58,24 +58,24 @@ const WhyChooseUs = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 group"
+              className="bg-white rounded-2xl p-5 md:p-8 grid grid-cols-[auto_1fr] content-start gap-x-4 md:block shadow-lg hover:shadow-2xl transition-all duration-300 group"
             >
-              <div className="w-16 h-16 bg-gradient-to-br from-[#8B0000] to-[#660000] rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                <reason.icon className="w-8 h-8 text-white" />
+              <div className="row-span-2 w-12 h-12 md:w-16 md:h-16 bg-gradient-to-br from-[#8B0000] to-[#660000] rounded-xl flex items-center justify-center md:mb-6 group-hover:scale-110 transition-transform">
+                <reason.icon className="w-6 h-6 md:w-8 md:h-8 text-white" />
               </div>
 
-              <h3 className="font-poppins font-bold text-2xl text-gray-900 mb-4">
+              <h3 className="font-poppins font-bold text-lg md:text-xl text-gray-900 mb-1 md:mb-4">
                 {reason.title}
               </h3>
 
-              <p className="text-gray-600 leading-relaxed">
+              <p className="text-gray-600 leading-normal md:leading-relaxed">
                 {reason.description}
               </p>
             </motion.div>
           ))}
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8 mt-8 max-w-4xl mx-auto">
+        <div className="grid md:grid-cols-2 gap-4 md:gap-8 mt-4 md:mt-8 max-w-4xl mx-auto">
           {reasons.slice(3, 5).map((reason, index) => (
             <motion.div
               key={index}
@@ -83,17 +83,17 @@ const WhyChooseUs = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: (index + 3) * 0.1 }}
-              className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 group"
+              className="bg-white rounded-2xl p-5 md:p-8 grid grid-cols-[auto_1fr] content-start gap-x-4 md:block shadow-lg hover:shadow-2xl transition-all duration-300 group"
             >
-              <div className="w-16 h-16 bg-gradient-to-br from-[#8B0000] to-[#660000] rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                <reason.icon className="w-8 h-8 text-white" />
+              <div className="row-span-2 w-12 h-12 md:w-16 md:h-16 bg-gradient-to-br from-[#8B0000] to-[#660000] rounded-xl flex items-center justify-center md:mb-6 group-hover:scale-110 transition-transform">
+                <reason.icon className="w-6 h-6 md:w-8 md:h-8 text-white" />
               </div>
 
-              <h3 className="font-poppins font-bold text-2xl text-gray-900 mb-4">
+              <h3 className="font-poppins font-bold text-lg md:text-xl text-gray-900 mb-1 md:mb-4">
                 {reason.title}
               </h3>
 
-              <p className="text-gray-600 leading-relaxed">
+              <p className="text-gray-600 leading-normal md:leading-relaxed">
                 {reason.description}
               </p>
             </motion.div>

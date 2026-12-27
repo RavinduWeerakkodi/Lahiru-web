@@ -16,7 +16,7 @@ import {
 } from "react-icons/fa";
 import { auth, db } from "@/lib/firebase";
 import { signOut } from "firebase/auth";
-import { collection, query, where, limit, getDocs } from "firebase/firestore";
+import { doc, getDoc } from "firebase/firestore";
 
 export default function AdminSidebar({ isOpen, setIsOpen }) {
     const location = useLocation();
@@ -33,17 +33,10 @@ export default function AdminSidebar({ isOpen, setIsOpen }) {
     useEffect(() => {
         const unsubscribe = auth.onAuthStateChanged(async (currentUser) => {
             if (currentUser) {
-                const userEmail = currentUser.email ? currentUser.email.toLowerCase() : "";
-                if (userEmail === "ravinduweerakkodi.rw@gmail.com" || userEmail === "ravindu@lahiruenterprises.com") {
-                    setUserRole("superadmin");
-                    setLoading(false);
-                    return;
-                }
                 try {
-                    const q = query(collection(db, "users"), where("email", "==", currentUser.email), limit(1));
-                    const snapshot = await getDocs(q);
-                    if (!snapshot.empty) {
-                        const userData = snapshot.docs[0].data();
+                    const snapshot = await getDoc(doc(db, "users", currentUser.uid));
+                    if (snapshot.exists()) {
+                        const userData = snapshot.data();
                         setUserRole(userData.role);
                         setUserPermissions(userData.permissions || []);
                     }

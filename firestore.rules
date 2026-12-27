@@ -1,0 +1,97 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Access comes only from users/{uid}. Email is never trusted: anyone can sign up with an unclaimed one.
+    function userPath() {
+      return /databases/$(database)/documents/users/$(request.auth.uid);
+    }
+    function isMember() {
+      return request.auth != null && exists(userPath());
+    }
+    function isAdmin() {
+      return isMember() && get(userPath()).data.get('role', '') in ['admin', 'superadmin'];
+    }
+    function can(module) {
+      return isAdmin() || (isMember() && module in get(userPath()).data.get('permissions', []));
+    }
+    function text(value, max) {
+      return value is string && value.size() <= max;
+    }
+
+    match /users/{uid} {
+      allow get: if (request.auth != null && request.auth.uid == uid) || can('users');
+      allow list: if can('users');
+      // Admins only: an editor who could write here could make themselves admin.
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin()
+        || (request.auth != null && request.auth.uid == uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName'])
+          && text(request.resource.data.displayName, 100));
+    }
+
+    match /settings/general {
+      allow get: if true;
+      allow write: if can('settings');
+    }
+
+    match /reviews/{id} {
+      function validPublicReview(d) {
+        return d.keys().hasOnly(['name', 'business', 'location', 'rating', 'content', 'createdAt', 'visible'])
+          && text(d.name, 100) && d.name.size() > 0
+          && text(d.business, 100)
+          && text(d.location, 100)
+          && text(d.content, 2000) && d.content.size() > 0
+          && d.rating is int && d.rating >= 1 && d.rating <= 5
+          && d.createdAt == request.time
+          && d.visible == true;
+      }
+      allow read: if true;
+      allow create: if validPublicReview(request.resource.data) || can('reviews');
+      allow update, delete: if can('reviews');
+    }
+
+    match /inquiries/{id} {
+      function validClick(d) {
+        return d.keys().hasOnly(['createdAt', 'source', 'service', 'customer'])
+          && d.createdAt == request.time
+          && d.source.keys().hasOnly(['page', 'device', 'referrer'])
+          && text(d.source.page, 200)
+          && d.source.device in ['mobile', 'desktop']
+          && text(d.source.referrer, 2000)
+          && d['service'].keys().hasOnly(['type'])
+          && text(d['service'].type, 100)
+          && d.customer.keys().hasOnly(['language'])
+          && text(d.customer.language, 20);
+      }
+      allow create: if validClick(request.resource.data);
+      allow read: if can('inquiries') || can('dashboard');
+      allow delete: if can('inquiries');
+    }
+
+    match /daily_stats/{day} {
+      // Visitors may only add exactly one visit to today's (UTC) counter.
+      function isToday() {
+        return day.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+          && timestamp.date(int(day.split('-')[0]), int(day.split('-')[1]), int(day.split('-')[2])) == request.time.date();
+      }
+      function validCount(d, previous) {
+        return d.keys().hasOnly(['date', 'visitors', 'devices'])
+          && d.date == day
+          && d.visitors == previous + 1
+          && d.devices.keys().hasOnly(['mobile', 'desktop'])
+          && d.devices.get('mobile', 0) >= 0
+          && d.devices.get('desktop', 0) >= 0
+          && d.devices.get('mobile', 0) + d.devices.get('desktop', 0) == d.visitors;
+      }
+      allow read: if can('dashboard');
+      allow create: if isToday() && validCount(request.resource.data, 0);
+      allow update: if isToday() && validCount(request.resource.data, resource.data.visitors);
+    }
+
+    match /service_cards/{id} {
+      allow read: if can('dashboard');
+    }
+  }
+}
