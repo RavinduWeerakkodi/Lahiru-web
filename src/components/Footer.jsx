@@ -8,7 +8,7 @@ const Footer = () => {
   if (loading) return null; // Or a simple skeleton
 
   return (
-    <footer className="bg-gray-900 text-white py-10 md:py-12">
+    <footer className="bg-[#2d0000] text-white py-10 md:py-12">
       <div className="container mx-auto px-4">
         <div className="grid md:grid-cols-4 gap-6 md:gap-8 mb-6 md:mb-8"> {/* Adjusted grid layout for 4 columns */}
           <div>
@@ -18,7 +18,7 @@ const Footer = () => {
                 <h3 className="font-poppins font-bold text-xl">Lahiru Enterprises</h3>
               </div>
             </div>
-            <p className="text-gray-400">
+            <p className="text-gray-300">
               Your trusted partner for high-quality murukku industry machinery and food processing equipment.
             </p>
           </div>
@@ -46,7 +46,7 @@ const Footer = () => {
 
           <div>
             <h4 className="font-poppins font-bold text-lg mb-2 md:mb-4">Business Hours</h4>
-            <div className="space-y-2 text-gray-400">
+            <div className="space-y-2 text-gray-300">
               <p><span className="text-white">Monday - Saturday:</span> 8:30 AM - 5:00 PM</p>
               <p><span className="text-white">Sunday:</span> Closed</p>
             </div>
@@ -70,7 +70,7 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="border-t border-gray-800 pt-6 text-sm text-center text-gray-400">
+        <div className="border-t border-white/15 pt-6 text-sm text-center text-gray-300">
           <p>&copy; {new Date().getFullYear()} Lahiru Enterprises. All rights reserved.</p>
         </div>
       </div>

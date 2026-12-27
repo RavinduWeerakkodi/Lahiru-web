@@ -19,7 +19,7 @@ const Products = () => {
     {
       name: 'Deep Fryer with Unloader',
       description: 'Industrial-grade deep fryer in mild steel (MS) or stainless steel (SS), with temperature control and efficient oil circulation for perfect frying every time.',
-      features: ['Temperature control', 'Oil filtration system', 'Energy efficient', 'Safety features'],
+      features: ['Temperature control', 'Energy efficient', 'Safety features'],
       images: [
         { src: '/about-machine.webp', alt: 'Deep fryer with unloader frying murukku' },
         { src: '/hero-machine.jpeg', alt: 'Deep fryer with unloader, basket raised under the hood' }
@@ -89,7 +89,7 @@ const Products = () => {
             <motion.div
               key={product.name}
               {...fadeUp}
-              className="group bg-gray-50 rounded-2xl overflow-hidden grid lg:grid-cols-[3fr_2fr]"
+              className="group bg-gray-100 rounded-2xl overflow-hidden grid lg:grid-cols-[3fr_2fr]"
             >
               <div className="grid grid-cols-2 gap-1">
                 {product.images.map((image) => (
@@ -139,7 +139,7 @@ const Products = () => {
           ))}
         </motion.div>
 
-        <motion.div {...fadeUp} className="mt-10 bg-gray-50 rounded-2xl p-5 md:px-8 md:py-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <motion.div {...fadeUp} className="mt-10 bg-gray-100 rounded-2xl p-5 md:px-8 md:py-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
             <h3 className="font-poppins font-bold text-lg md:text-xl text-gray-900 mb-1">Need a custom machine?</h3>
             <p className="text-gray-600">We also manufacture any type of machine related to the murukku industry to suit your specific needs.</p>

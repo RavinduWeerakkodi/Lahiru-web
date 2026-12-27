@@ -8,92 +8,60 @@ const Industries = () => {
       title: 'Small-Scale Home Industries',
       description: 'Empowering home-based entrepreneurs with compact, efficient, and easy-to-operate machinery.',
       icon: Home,
-      color: 'from-orange-500 to-red-600'
     },
     {
       title: 'Large Commercial Factories',
       description: 'High-capacity, automated production lines for established snack manufacturers.',
       icon: Factory,
-      color: 'from-purple-500 to-pink-600'
     },
     {
       title: 'Hotels & Catering Services',
       description: 'Reliable equipment designed for high-volume kitchen operations and catering needs.',
       icon: Store,
-      color: 'from-blue-500 to-cyan-600'
     },
     {
       title: 'Export-Oriented Manufacturers',
       description: 'International standard machinery supporting businesses targeting global markets.',
       icon: Globe,
-      color: 'from-green-500 to-emerald-600'
     }
   ];
 
+  const fadeUp = {
+    initial: { opacity: 0, y: 20 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true },
+    transition: { duration: 0.6 }
+  };
+
   return (
-    <section id="industries" className="py-12 md:py-20 bg-gradient-to-br from-gray-900 to-gray-800 text-white">
+    <section id="industries" className="py-12 md:py-16 bg-[#4a0000] text-white">
       <div className="container mx-auto px-4">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-8 md:mb-12"
-        >
-          <h2 className="font-poppins font-bold text-2xl md:text-4xl mb-4">
-            Industries We <span className="text-red-400">Serve</span>
-          </h2>
-          <div className="w-24 h-1 bg-red-400 mx-auto mb-4"></div>
-          <p className="text-gray-300 text-base md:text-lg max-w-3xl mx-auto">
+        <motion.div {...fadeUp} className="mb-8 md:mb-10 lg:flex lg:items-end lg:justify-between lg:gap-16">
+          <div className="shrink-0">
+            <h2 className="font-poppins font-bold text-2xl md:text-4xl mb-4">
+              Industries We <span className="text-red-400">Serve</span>
+            </h2>
+            <div className="w-24 h-1 bg-red-400"></div>
+          </div>
+          <p className="mt-4 lg:mt-0 text-gray-300 text-base md:text-lg max-w-xl">
             Providing specialized machinery solutions across multiple food processing sectors
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
-          {industries.map((industry, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.2 }}
-              className="relative group"
-            >
-              <div className={`absolute inset-0 bg-gradient-to-br opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl blur-xl ${industry.color}`}></div>
-
-              <div className="relative bg-white/10 backdrop-blur-sm rounded-2xl p-5 md:p-8 grid grid-cols-[auto_1fr] content-start gap-x-4 md:block hover:bg-white/20 transition-all duration-300 h-full">
-                <div className="row-span-2 md:mb-6 md:flex md:justify-center">
-                  <industry.icon className="w-10 h-10 md:w-16 md:h-16 text-white" />
-                </div>
-
-                <h3 className="font-poppins font-bold text-lg md:text-xl mb-1 md:mb-4 md:text-center">
-                  {industry.title}
-                </h3>
-
-                <p className="text-gray-300 leading-normal md:leading-relaxed md:text-center">
-                  {industry.description}
-                </p>
-
-                <div className="hidden md:block mt-6 pt-6 border-t border-white/20 text-center">
-                  <p className="text-sm text-gray-400">
-                    Tailored Solutions
-                  </p>
-                </div>
-              </div>
-            </motion.div>
+        <motion.ul {...fadeUp} className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6 sm:gap-y-10">
+          {industries.map((industry) => (
+            <li key={industry.title} className="border-t border-white/30 pt-5 grid grid-cols-[auto_1fr] content-start gap-x-4 sm:block">
+              <industry.icon aria-hidden="true" strokeWidth={1.5} className="row-span-2 w-8 h-8 text-red-400 sm:mb-4" />
+              <h3 className="font-poppins font-bold text-lg mb-2 lg:min-h-[3.5rem]">{industry.title}</h3>
+              <p className="text-gray-300">{industry.description}</p>
+            </li>
           ))}
-        </div>
+        </motion.ul>
 
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.6 }}
-          className="mt-6 md:mt-12 text-center bg-white/5 rounded-2xl p-5 md:p-10 border border-white/10 max-w-4xl mx-auto"
-        >
-          <h3 className="text-lg md:text-2xl font-bold mb-2 md:mb-4 text-white">Serving All of Sri Lanka</h3>
-          <p className="text-gray-300 text-base leading-relaxed">
-            Based in Pethiyagoda, we serve clients island-wide. Whether you are operating in <strong>Colombo, Kandy, Gampaha, Kurunegala, or Galle</strong>, our delivery and installation teams are equipped to reach you. As the leading provider of <strong>murukku machines in Sri Lanka</strong>, we are committed to driving the success of food manufacturers in every province, from the Northern peninsula to the Southern coast.
+        <motion.div {...fadeUp} className="mt-10 md:mt-12 bg-white/10 rounded-2xl p-5 md:p-8 grid lg:grid-cols-[1fr_2fr] gap-3 lg:gap-12">
+          <h3 className="font-poppins font-bold text-xl md:text-2xl">Serving All of Sri Lanka</h3>
+          <p className="text-gray-300 leading-relaxed">
+            Based in Pethiyagoda, we serve clients island-wide. Whether you are operating in <strong className="text-white">Colombo, Kandy, Gampaha, Kurunegala, or Galle</strong>, our delivery and installation teams are equipped to reach you. As the leading provider of <strong className="text-white">murukku machines in Sri Lanka</strong>, we are committed to driving the success of food manufacturers in every province, from the Northern peninsula to the Southern coast.
           </p>
         </motion.div>
       </div>
@@ -101,4 +69,4 @@ const Industries = () => {
   );
 };
 
-export default Industries;
+export default Industries;

@@ -24,7 +24,7 @@ const About = () => {
   };
 
   return (
-    <section id="about" className="py-12 md:py-16 lg:py-10 bg-gray-50">
+    <section id="about" className="py-12 md:py-16 lg:py-10 bg-gray-100">
       <div className="container mx-auto px-4">
         <div className="grid lg:grid-cols-[4fr_5fr] gap-8 lg:gap-16 items-center">
           <motion.div {...fadeUp}>

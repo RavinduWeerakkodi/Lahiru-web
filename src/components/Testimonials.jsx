@@ -131,7 +131,7 @@ const Testimonials = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: index * 0.1 }} // faster stagger
-                className="bg-gray-50 rounded-2xl p-5 md:p-8 shadow-lg hover:shadow-xl transition-all duration-300 relative flex flex-col"
+                className="bg-gray-100 rounded-2xl p-5 md:p-8 shadow-lg hover:shadow-xl transition-all duration-300 relative flex flex-col"
               >
                 <Quote className="absolute top-6 right-6 w-12 h-12 text-[#8B0000]/10" />
 
