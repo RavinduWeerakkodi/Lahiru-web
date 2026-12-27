@@ -16,7 +16,8 @@ const firebaseConfig = {
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
+// Analytics needs a browser; the build also loads this file in Node to prerender the page
+const analytics = import.meta.env.SSR ? null : getAnalytics(app);
 const db = getFirestore(app);
 const auth = getAuth(app);
 

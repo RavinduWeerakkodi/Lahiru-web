@@ -3,7 +3,7 @@
   "compatibility_date": "2026-12-18",
   "assets": {
     "directory": "./dist",
-    // React Router pages such as /admin/login have no file of their own
-    "not_found_handling": "single-page-application"
+    // Unknown URLs get a real 404; public/_redirects sends /admin/* to the app
+    "not_found_handling": "404-page"
   }
 }

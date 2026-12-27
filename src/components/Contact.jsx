@@ -47,7 +47,7 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-12 md:py-16 bg-white">
+    <section id="contact" className="py-12 md:py-16 bg-gray-100">
       <div className="container mx-auto px-4 grid lg:grid-cols-[1fr_2fr] gap-8 lg:gap-16">
         <motion.div {...fadeUp}>
           <h2 className="font-poppins font-bold text-2xl md:text-4xl text-gray-900 mb-4">
