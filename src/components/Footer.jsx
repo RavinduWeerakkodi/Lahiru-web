@@ -15,7 +15,7 @@ const Footer = () => {
         <div className="grid md:grid-cols-2 lg:grid-cols-[5fr_4fr_auto] gap-8 xl:gap-16 mb-8">
           <div className="md:col-span-2 lg:col-span-1">
             <div className="flex items-center gap-3 mb-3">
-              <img src="/logo.svg" alt="" className="h-12 w-auto object-contain rounded-lg" />
+              <img src="/logo.svg" alt="" className="h-12 w-auto object-contain" />
               <h3 className="font-poppins font-bold text-xl">Lahiru Enterprises</h3>
             </div>
             <p className="text-gray-300 leading-relaxed max-w-sm">

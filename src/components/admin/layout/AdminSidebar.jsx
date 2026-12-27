@@ -96,7 +96,7 @@ export default function AdminSidebar({ isOpen, setIsOpen }) {
             `}>
                 <div className="flex items-center justify-between mb-8">
                     <div className="text-2xl font-bold text-brand-text flex items-center gap-3 tracking-wide">
-                        <img src="/logo.svg" alt="Lahiru Enterprises" className="h-9 w-auto object-contain rounded" />
+                        <img src="/logo.svg" alt="Lahiru Enterprises" className="h-9 w-auto object-contain" />
                         <span>Lahiru Ent<span className="text-brand-gold drop-shadow-glow">.</span></span>
                     </div>
                     {/* Close button for mobile menu */}

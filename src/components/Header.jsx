@@ -47,7 +47,7 @@ const Header = () => {
             aria-label="Lahiru Enterprises, back to top"
             className="flex items-center gap-3 text-left"
           >
-            <img src="/logo.svg" alt="" width="182" height="151" className="h-10 md:h-12 w-auto object-contain rounded-lg" />
+            <img src="/logo.svg" alt="" width="182" height="151" className="h-10 md:h-12 w-auto object-contain" />
             <span>
               <span className="block font-poppins font-bold text-[#8B0000] text-lg leading-tight">
                 Lahiru Enterprises
