@@ -1,18 +1,20 @@
 
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import Home from '@/pages/Home';
-import Login from '@/pages/admin/Login';
-import Dashboard from '@/pages/admin/Dashboard';
-import WhatsAppClicks from '@/pages/admin/WhatsAppClicks';
-import Reviews from '@/pages/admin/Reviews';
-import Users from '@/pages/admin/Users';
-import Settings from '@/pages/admin/Settings';
-import Profile from '@/pages/admin/Profile';
-import AdminLayout from '@/components/admin/layout/AdminLayout';
 import { SettingsProvider } from '@/context/SettingsContext';
 import { trackVisitor } from '@/lib/tracking';
 import { useEffect } from 'react';
+
+// Admin pages load only when opened, so public visitors don't download them
+const Login = lazy(() => import('@/pages/admin/Login'));
+const Dashboard = lazy(() => import('@/pages/admin/Dashboard'));
+const WhatsAppClicks = lazy(() => import('@/pages/admin/WhatsAppClicks'));
+const Reviews = lazy(() => import('@/pages/admin/Reviews'));
+const Users = lazy(() => import('@/pages/admin/Users'));
+const Settings = lazy(() => import('@/pages/admin/Settings'));
+const Profile = lazy(() => import('@/pages/admin/Profile'));
+const AdminLayout = lazy(() => import('@/components/admin/layout/AdminLayout'));
 
 function App() {
   useEffect(() => {
@@ -22,6 +24,7 @@ function App() {
   return (
     <Router>
       <SettingsProvider>
+        <Suspense fallback={null}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/admin/login" element={<Login />} />
@@ -41,6 +44,7 @@ function App() {
           {/* Redirect unknown routes to home */}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        </Suspense>
       </SettingsProvider>
     </Router>
   );

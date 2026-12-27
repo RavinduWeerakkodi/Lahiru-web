@@ -19,15 +19,10 @@ const WhatsAppButton = () => {
       animate={{ scale: 1 }}
       whileHover={{ scale: 1.1 }}
       whileTap={{ scale: 0.9 }}
-      className="fixed bottom-6 right-6 z-50 bg-[#25D366] hover:bg-[#20BD5A] text-white rounded-full p-4 shadow-2xl transition-colors"
+      className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-50 bg-green-700 hover:bg-green-800 text-white rounded-full p-3 md:p-4 shadow-2xl transition-colors"
       aria-label="Contact us on WhatsApp"
     >
       <FaWhatsapp aria-hidden="true" className="w-8 h-8" />
-      <motion.span
-        animate={{ scale: [1, 1.2, 1] }}
-        transition={{ repeat: Infinity, duration: 2 }}
-        className="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full"
-      ></motion.span>
     </motion.button>
   );
 };

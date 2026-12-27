@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Shield, Wrench, Award, Clock, Headphones as HeadphonesIcon } from 'lucide-react';
+import { Shield, Wrench, Award, MapPin, Headphones as HeadphonesIcon } from 'lucide-react';
 
 const WhyChooseUs = () => {
   const reasons = [
@@ -25,80 +25,41 @@ const WhyChooseUs = () => {
       description: 'Reliable maintenance, spare parts availability, and dedicated technical support for all our machines.'
     },
     {
-      icon: Clock,
+      icon: MapPin,
       title: 'Local Manufacturing',
       description: 'Proudly made in Sri Lanka, ensuring quick service, easy communication, and deep understanding of local needs.'
     }
   ];
 
+  const fadeUp = {
+    initial: { opacity: 0, y: 20 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true },
+    transition: { duration: 0.6 }
+  };
+
   return (
-    <section className="py-12 md:py-20 bg-gray-100">
-      <div className="container mx-auto px-4">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-8 md:mb-12"
-        >
+    <section className="py-12 md:py-16 bg-white">
+      <div className="container mx-auto px-4 grid lg:grid-cols-[1fr_2fr] gap-8 lg:gap-16">
+        <motion.div {...fadeUp}>
           <h2 className="font-poppins font-bold text-2xl md:text-4xl text-gray-900 mb-4">
             Why Choose <span className="text-[#8B0000]">Lahiru Enterprises</span>
           </h2>
-          <div className="w-24 h-1 bg-[#8B0000] mx-auto mb-4"></div>
-          <p className="text-gray-600 text-base md:text-lg max-w-3xl mx-auto">
+          <div className="w-24 h-1 bg-[#8B0000] mb-4"></div>
+          <p className="text-gray-600 text-base md:text-lg max-w-xl">
             We're committed to delivering excellence in every aspect of our business
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8">
-          {reasons.slice(0, 3).map((reason, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="bg-white rounded-2xl p-5 md:p-8 grid grid-cols-[auto_1fr] content-start gap-x-4 md:block shadow-lg hover:shadow-2xl transition-all duration-300 group"
-            >
-              <div className="row-span-2 w-12 h-12 md:w-16 md:h-16 bg-gradient-to-br from-[#8B0000] to-[#660000] rounded-xl flex items-center justify-center md:mb-6 group-hover:scale-110 transition-transform">
-                <reason.icon className="w-6 h-6 md:w-8 md:h-8 text-white" />
-              </div>
-
-              <h3 className="font-poppins font-bold text-lg md:text-xl text-gray-900 mb-1 md:mb-4">
-                {reason.title}
-              </h3>
-
-              <p className="text-gray-600 leading-normal md:leading-relaxed">
-                {reason.description}
-              </p>
-            </motion.div>
+        <motion.ul {...fadeUp} className="border-y border-gray-300 divide-y divide-gray-300">
+          {reasons.map((reason) => (
+            <li key={reason.title} className="grid grid-cols-[auto_1fr] md:grid-cols-[auto_2fr_3fr] gap-x-4 md:gap-x-6 gap-y-1 py-5">
+              <reason.icon aria-hidden="true" strokeWidth={1.5} className="row-span-2 md:row-span-1 w-7 h-7 text-[#8B0000]" />
+              <h3 className="font-poppins font-bold text-lg text-gray-900">{reason.title}</h3>
+              <p className="text-gray-600">{reason.description}</p>
+            </li>
           ))}
-        </div>
-
-        <div className="grid md:grid-cols-2 gap-4 md:gap-8 mt-4 md:mt-8 max-w-4xl mx-auto">
-          {reasons.slice(3, 5).map((reason, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: (index + 3) * 0.1 }}
-              className="bg-white rounded-2xl p-5 md:p-8 grid grid-cols-[auto_1fr] content-start gap-x-4 md:block shadow-lg hover:shadow-2xl transition-all duration-300 group"
-            >
-              <div className="row-span-2 w-12 h-12 md:w-16 md:h-16 bg-gradient-to-br from-[#8B0000] to-[#660000] rounded-xl flex items-center justify-center md:mb-6 group-hover:scale-110 transition-transform">
-                <reason.icon className="w-6 h-6 md:w-8 md:h-8 text-white" />
-              </div>
-
-              <h3 className="font-poppins font-bold text-lg md:text-xl text-gray-900 mb-1 md:mb-4">
-                {reason.title}
-              </h3>
-
-              <p className="text-gray-600 leading-normal md:leading-relaxed">
-                {reason.description}
-              </p>
-            </motion.div>
-          ))}
-        </div>
+        </motion.ul>
       </div>
     </section>
   );

@@ -1,7 +1,7 @@
 import { trackWhatsAppClick } from '@/lib/tracking';
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Check } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const Products = () => {
@@ -126,15 +126,16 @@ const Products = () => {
               <h3 className="font-poppins font-bold text-lg text-gray-900 mb-2 xl:min-h-[3.5rem]">{product.name}</h3>
               <p className="text-gray-600 mb-4">{product.description}</p>
               {renderFeatures(product.features, 'grid-cols-2 xl:grid-cols-1')}
-              <button
-                type="button"
-                onClick={() => handleInquiry(product.name)}
-                aria-label={`Request Quote for ${product.name} on WhatsApp`}
-                className="group mt-auto pt-2 min-h-[52px] self-start inline-flex items-center gap-2 font-semibold text-[#8B0000] hover:text-[#660000]"
-              >
-                Request Quote
-                <ArrowRight aria-hidden="true" className="w-4 h-4 motion-safe:transition-transform group-hover:translate-x-1" />
-              </button>
+              <div className="mt-auto pt-5">
+                <Button
+                  variant="outline"
+                  onClick={() => handleInquiry(product.name)}
+                  aria-label={`Request Quote for ${product.name} on WhatsApp`}
+                  className="w-full sm:w-auto bg-white border-[#8B0000] text-[#8B0000] hover:bg-[#8B0000] hover:text-white"
+                >
+                  Request Quote
+                </Button>
+              </div>
             </div>
           ))}
         </motion.div>

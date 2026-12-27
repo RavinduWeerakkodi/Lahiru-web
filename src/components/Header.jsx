@@ -18,7 +18,7 @@ const Header = () => {
   const scrollToSection = (id) => {
     const element = document.getElementById(id);
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+      element.scrollIntoView();
       setIsMobileMenuOpen(false);
     }
   };
@@ -41,18 +41,20 @@ const Header = () => {
     >
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16 md:h-20">
-          <motion.div
-            whileHover={{ scale: 1.05 }}
-            className="flex items-center gap-3"
+          <button
+            type="button"
+            onClick={() => scrollToSection('hero')}
+            aria-label="Lahiru Enterprises, back to top"
+            className="flex items-center gap-3 text-left"
           >
-            <img src="/logo.svg" alt="Lahiru Enterprises" className="h-10 md:h-12 w-auto object-contain rounded-lg" />
-            <div>
-              <h2 className="font-poppins font-bold text-[#8B0000] text-lg leading-tight">
+            <img src="/logo.svg" alt="" width="182" height="151" className="h-10 md:h-12 w-auto object-contain rounded-lg" />
+            <span>
+              <span className="block font-poppins font-bold text-[#8B0000] text-lg leading-tight">
                 Lahiru Enterprises
-              </h2>
-              <p className="text-xs text-gray-600">Murukku Machinery Specialist</p>
-            </div>
-          </motion.div>
+              </span>
+              <span className="block text-xs text-gray-600">Murukku Machinery Specialist</span>
+            </span>
+          </button>
 
           <nav className="hidden md:flex items-center gap-8">
             {navItems.map((item) => (

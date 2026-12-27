@@ -1,9 +1,10 @@
 
-import React, { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Star, Quote, Plus, X, Loader2 } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
+import * as Dialog from '@radix-ui/react-dialog';
+import { Star, Plus, X, Loader2 } from 'lucide-react';
 import { db } from "@/lib/firebase";
-import { collection, onSnapshot, query, orderBy, addDoc, serverTimestamp, where } from "firebase/firestore";
+import { collection, onSnapshot, query, addDoc, serverTimestamp, where, doc, getDoc } from "firebase/firestore";
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/components/ui/use-toast';
 
@@ -14,6 +15,7 @@ const Testimonials = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const { toast } = useToast();
+  const writeButtonRef = useRef(null);
 
   const [newReview, setNewReview] = useState({
     name: '',
@@ -24,24 +26,20 @@ const Testimonials = () => {
   });
 
   useEffect(() => {
-    // Fetch only visible reviews or all? 
-    // Usually for public site we might want only "approved" ones if we had an approval system.
-    // For now, let's show all or maybe filtered if we add a 'status' field later.
-    // Assuming 'visible' field exists or defaulting to showing all for now as per previous context.
-    // Let's query all for now, or maybe only those marked meaningful if we had that.
-    // Based on Admin Reviews logic, we didn't strictly filter there yet, but let's assume valid ones.
-
-    // Changing to show all for now to see immediate result of submission
-    const q = query(collection(db, "reviews"), orderBy("createdAt", "desc"));
+    // The rules only let visitors read approved reviews, so the query must ask for exactly those.
+    // Sorted here because where + orderBy on two fields would need a composite index.
+    const q = query(collection(db, "reviews"), where("isVisible", "==", true));
 
     const unsubscribe = onSnapshot(q, (snapshot) => {
       const data = snapshot.docs.map(doc => ({
         id: doc.id,
         ...doc.data()
       }));
-      // Filter out hidden ones if toggled in admin panel
-      const visibleReviews = data.filter(r => r.visible !== false && r.isVisible !== false);
-      setReviews(visibleReviews);
+      data.sort((a, b) => (b.createdAt?.toMillis() ?? 0) - (a.createdAt?.toMillis() ?? 0));
+      setReviews(data);
+      setLoading(false);
+    }, (error) => {
+      console.error("Error fetching reviews:", error);
       setLoading(false);
     });
 
@@ -69,14 +67,19 @@ const Testimonials = () => {
     e.preventDefault();
     setSubmitting(true);
     try {
+      // Set on the admin Reviews page and enforced by the rules; if unreadable, wait for approval
+      const setting = await getDoc(doc(db, "settings", "reviews")).catch(() => null);
+      const autoPublish = setting?.data()?.autoPublish === true;
       await addDoc(collection(db, "reviews"), {
         ...newReview,
         createdAt: serverTimestamp(),
-        visible: true // Default to visible for now
+        isVisible: autoPublish
       });
       toast({
         title: "Review Submitted!",
-        description: "Thank you for your feedback.",
+        description: autoPublish
+          ? "Thank you. Your review is now on our website."
+          : "Thank you. Your review will appear here once we approve it.",
       });
       setNewReview({ name: '', business: '', location: '', rating: 5, content: '' });
       setIsModalOpen(false);
@@ -92,50 +95,43 @@ const Testimonials = () => {
     }
   };
 
+  const fadeUp = {
+    initial: { opacity: 0, y: 20 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true },
+    transition: { duration: 0.6 }
+  };
+
   return (
-    <section className="py-12 md:py-20 bg-white">
+    <section className="py-12 md:py-16 bg-gray-100">
       <div className="container mx-auto px-4">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-8 md:mb-12"
-        >
-          <h2 className="font-poppins font-bold text-2xl md:text-4xl text-gray-900 mb-4">
-            What Our <span className="text-[#8B0000]">Clients Say</span>
-          </h2>
-          <div className="w-24 h-1 bg-[#8B0000] mx-auto mb-4"></div>
-          <p className="text-gray-600 text-base md:text-lg max-w-3xl mx-auto mb-6">
-            Don't just take our word for it - hear from our satisfied customers
-          </p>
+        <motion.div {...fadeUp} className="md:flex md:items-end md:justify-between md:gap-16">
+          <div>
+            <h2 className="font-poppins font-bold text-2xl md:text-4xl text-gray-900 mb-4">
+              What Our <span className="text-[#8B0000]">Clients Say</span>
+            </h2>
+            <div className="w-24 h-1 bg-[#8B0000] mb-4"></div>
+            <p className="text-gray-600 text-base md:text-lg max-w-xl">
+              {loading || reviews.length > 0
+                ? "Don't just take our word for it - hear from our satisfied customers"
+                : 'Bought a machine from us? Be the first to share your experience.'}
+            </p>
+          </div>
 
           <Button
+            ref={writeButtonRef}
             onClick={() => setIsModalOpen(true)}
-            className="bg-[#8B0000] hover:bg-[#660000] text-white"
+            className="mt-6 md:mt-0 shrink-0 bg-[#8B0000] hover:bg-[#660000] text-white"
           >
-            <Plus className="w-4 h-4 mr-2" /> Write a Review
+            <Plus aria-hidden="true" className="w-4 h-4 mr-2" /> Write a Review
           </Button>
         </motion.div>
 
-        {loading ? (
-          <div className="text-center py-6">Loading reviews...</div>
-        ) : reviews.length === 0 ? (
-          <div className="text-center py-6 text-gray-500">No reviews yet. Be the first to write one!</div>
-        ) : (
-          <div className="grid md:grid-cols-3 gap-4 md:gap-8">
-            {reviews.slice(0, visibleCount).map((testimonial, index) => (
-              <motion.div
-                key={testimonial.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.1 }} // faster stagger
-                className="bg-gray-100 rounded-2xl p-5 md:p-8 shadow-lg hover:shadow-xl transition-all duration-300 relative flex flex-col"
-              >
-                <Quote className="absolute top-6 right-6 w-12 h-12 text-[#8B0000]/10" />
-
-                <div className="flex gap-1 mb-4">
+        {reviews.length > 0 && (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mt-8 md:mt-10">
+            {reviews.slice(0, visibleCount).map((testimonial) => (
+              <motion.div key={testimonial.id} {...fadeUp} className="bg-white rounded-2xl p-5 md:p-6 flex flex-col">
+                <div role="img" aria-label={`${testimonial.rating} out of 5 stars`} className="flex gap-1 mb-4">
                   {[...Array(5)].map((_, i) => (
                     <Star
                       key={i}
@@ -144,19 +140,16 @@ const Testimonials = () => {
                   ))}
                 </div>
 
-                <p className="text-gray-700 mb-6 leading-relaxed italic flex-grow">
-                  "{testimonial.content}"
+                <p className="text-gray-700 leading-relaxed break-words mb-5">
+                  {/* reviews added from the admin page store their text as "comment" */}
+                  {testimonial.content || testimonial.comment}
                 </p>
 
-                <div className="flex items-center gap-4 mt-auto">
-                  <div className="w-12 h-12 bg-gradient-to-br from-[#8B0000] to-[#660000] rounded-full flex items-center justify-center text-white font-bold text-xl shrink-0">
-                    {testimonial.name.charAt(0).toUpperCase()}
-                  </div>
-                  <div>
-                    <p className="font-semibold text-gray-900">{testimonial.name}</p>
-                    {testimonial.business && <p className="text-sm text-gray-600">{testimonial.business}</p>}
-                    {testimonial.location && <p className="text-xs text-gray-500">{testimonial.location}</p>}
-                  </div>
+                <div className="mt-auto border-t border-gray-200 pt-4">
+                  <p className="font-semibold text-gray-900 break-words">{testimonial.name}</p>
+                  <p className="text-sm text-gray-600 break-words">
+                    {[testimonial.business, testimonial.location].filter(Boolean).join(', ')}
+                  </p>
                 </div>
               </motion.div>
             ))}
@@ -165,48 +158,32 @@ const Testimonials = () => {
 
         {/* Show More / Show Less Buttons */}
         {!loading && reviews.length > 3 && (
-          <div className="flex justify-center mt-12 gap-4">
+          <div className="flex justify-center mt-8 gap-4">
             {visibleCount < reviews.length && (
               <Button variant="outline" onClick={handleShowMore} className="border-[#8B0000] text-[#8B0000] hover:bg-[#8B0000] hover:text-white">
                 Show More
               </Button>
             )}
             {visibleCount > 3 && (
-              <Button variant="outline" onClick={handleShowLess} className="border-gray-500 text-gray-600 hover:bg-gray-100">
+              <Button variant="outline" onClick={handleShowLess} className="border-gray-500 text-gray-600 hover:bg-gray-200">
                 Show Less
               </Button>
             )}
           </div>
         )}
-
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="mt-6 md:mt-12 text-center bg-gradient-to-br from-[#8B0000] to-[#660000] rounded-2xl p-6 md:p-12"
-        >
-          <p className="text-white text-xl md:text-2xl font-semibold mb-2 md:mb-4">
-            Join {reviews.length > 50 ? reviews.length + '+' : 'our'} Satisfied Customers
-          </p>
-          <p className="text-white/90 text-base md:text-lg">
-            Experience the Lahiru Enterprises difference today
-          </p>
-        </motion.div>
       </div>
 
       {/* Write a Review Modal */}
-      <AnimatePresence>
-        {isModalOpen && (
-          <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
+      <Dialog.Root open={isModalOpen} onOpenChange={setIsModalOpen}>
+        <Dialog.Portal>
+          <Dialog.Overlay className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+            <Dialog.Content
+              aria-describedby={undefined}
+              onCloseAutoFocus={() => writeButtonRef.current?.focus()}
               className="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto"
             >
               <div className="p-6 border-b border-gray-100 flex justify-between items-center bg-[#8B0000] text-white">
-                <h3 className="font-bold text-xl">Write a Review</h3>
+                <Dialog.Title className="font-bold text-xl">Write a Review</Dialog.Title>
                 <button onClick={() => setIsModalOpen(false)} aria-label="Close" className="w-11 h-11 -mr-2 flex items-center justify-center text-white/80 hover:text-white transition-colors">
                   <X className="w-6 h-6" />
                 </button>
@@ -243,7 +220,6 @@ const Testimonials = () => {
                       onChange={handleInputChange}
                       required
                       className="w-full px-3 h-12 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#8B0000]/20 focus:border-[#8B0000] outline-none"
-                      placeholder="John Doe"
                     />
                   </div>
                   <div>
@@ -254,7 +230,6 @@ const Testimonials = () => {
                       value={newReview.business}
                       onChange={handleInputChange}
                       className="w-full px-3 h-12 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#8B0000]/20 focus:border-[#8B0000] outline-none"
-                      placeholder="CEO, MyCompany"
                     />
                   </div>
                 </div>
@@ -297,10 +272,10 @@ const Testimonials = () => {
                   </Button>
                 </div>
               </form>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
+            </Dialog.Content>
+          </Dialog.Overlay>
+        </Dialog.Portal>
+      </Dialog.Root>
     </section>
   );
 };

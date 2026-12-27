@@ -3,7 +3,7 @@ import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { initializeApp, deleteApp } from 'firebase/app';
 import {
-  getFirestore, connectFirestoreEmulator, setLogLevel, doc, collection, query, orderBy,
+  getFirestore, connectFirestoreEmulator, setLogLevel, doc, collection, query, orderBy, where,
   getDoc, getDocs, setDoc, addDoc, updateDoc, deleteDoc, serverTimestamp, increment,
 } from 'firebase/firestore';
 
@@ -38,7 +38,7 @@ const seedUser = async (uid, role, permissions = []) => {
 
 const today = new Date().toISOString().split('T')[0];
 const visit = (device, by = 1) => ({ date: today, visitors: increment(by), devices: { [device]: increment(by) } });
-const review = (over = {}) => ({ name: 'Nimal', business: '', location: 'Kandy', rating: 5, content: 'Good machine', createdAt: serverTimestamp(), visible: true, ...over });
+const review = (over = {}) => ({ name: 'Nimal', business: '', location: 'Kandy', rating: 5, content: 'Good machine', createdAt: serverTimestamp(), isVisible: false, ...over });
 const click = (over = {}) => ({
   createdAt: serverTimestamp(),
   source: { page: 'hero_section', device: 'mobile', referrer: 'Direct' },
@@ -69,10 +69,49 @@ test('visitors can submit valid reviews and clicks only', async () => {
   await denied(addDoc(collection(pub, 'reviews'), review({ rating: 9 })));
   await denied(addDoc(collection(pub, 'reviews'), review({ content: 'x'.repeat(2001) })));
   await denied(addDoc(collection(pub, 'reviews'), review({ role: 'admin' })));
-  await ok(getDocs(query(collection(pub, 'reviews'), orderBy('createdAt', 'desc'))));
   await ok(addDoc(collection(pub, 'inquiries'), click()));
   await denied(addDoc(collection(pub, 'inquiries'), click({ extra: 1 })));
   await denied(getDocs(collection(pub, 'inquiries')));
+});
+
+test('reviews stay private until approved', async () => {
+  const approved = query(collection(pub, 'reviews'), where('isVisible', '==', true));
+  await denied(addDoc(collection(pub, 'reviews'), review({ isVisible: true })));
+  const added = await addDoc(collection(pub, 'reviews'), review({ name: 'Pending' }));
+  await denied(getDoc(doc(pub, 'reviews', added.id)));
+  await denied(getDocs(collection(pub, 'reviews')));
+  assert.equal((await getDocs(approved)).size, 0);
+  await denied(updateDoc(added, { isVisible: true }));
+  await denied(updateDoc(doc(stranger, 'reviews', added.id), { isVisible: true }));
+
+  const all = await getDocs(query(collection(editor, 'reviews'), orderBy('createdAt', 'desc')));
+  assert.ok(all.docs.some((d) => d.id === added.id));
+  await ok(updateDoc(doc(editor, 'reviews', added.id), { isVisible: true }));
+  assert.deepEqual((await getDocs(approved)).docs.map((d) => d.id), [added.id]);
+  await ok(updateDoc(doc(editor, 'reviews', added.id), { isVisible: false }));
+  assert.equal((await getDocs(approved)).size, 0);
+});
+
+test('reviews publish at once only while automatic publishing is on', async () => {
+  const setting = (db) => doc(db, 'settings', 'reviews');
+  const visible = () => addDoc(collection(pub, 'reviews'), review({ isVisible: true }));
+  await denied(setDoc(setting(pub), { autoPublish: true }));
+  await denied(setDoc(setting(stranger), { autoPublish: true }));
+  await denied(setDoc(setting(usersEditor), { autoPublish: true }));
+  await denied(setDoc(setting(editor), { autoPublish: 'yes' }));
+  await denied(visible());
+
+  await ok(setDoc(setting(editor), { autoPublish: true }));
+  assert.equal((await getDoc(setting(pub))).data().autoPublish, true);
+  const added = await visible();
+  await ok(getDoc(doc(pub, 'reviews', added.id)));
+  await denied(addDoc(collection(pub, 'reviews'), review({ isVisible: true, rating: 9 })));
+  await denied(updateDoc(added, { content: 'Changed' }));
+
+  await ok(setDoc(setting(admin), { autoPublish: false }));
+  await denied(visible());
+  await ok(addDoc(collection(pub, 'reviews'), review()));
+  await ok(deleteDoc(doc(admin, 'reviews', added.id)));
 });
 
 test('visitors can read settings but not change them', async () => {

@@ -25,7 +25,7 @@ export default function Login() {
             const profile = await getDoc(doc(db, "users", user.uid));
             if (!profile.exists()) {
                 await signOut(auth);
-                setError("This account has no admin access. Ask an admin to add you.");
+                setError(`This account has no admin access. Ask an admin to add this account ID: ${user.uid}`);
                 return;
             }
             navigate("/admin");

@@ -36,18 +36,31 @@ service cloud.firestore {
       allow write: if can('settings');
     }
 
+    match /settings/reviews {
+      allow get: if true;
+      allow write: if can('reviews')
+        && request.resource.data.keys().hasOnly(['autoPublish'])
+        && request.resource.data.autoPublish is bool;
+    }
+
     match /reviews/{id} {
+      function autoPublish() {
+        let path = /databases/$(database)/documents/settings/reviews;
+        return exists(path) && get(path).data.autoPublish == true;
+      }
       function validPublicReview(d) {
-        return d.keys().hasOnly(['name', 'business', 'location', 'rating', 'content', 'createdAt', 'visible'])
+        return d.keys().hasOnly(['name', 'business', 'location', 'rating', 'content', 'createdAt', 'isVisible'])
           && text(d.name, 100) && d.name.size() > 0
           && text(d.business, 100)
           && text(d.location, 100)
           && text(d.content, 2000) && d.content.size() > 0
           && d.rating is int && d.rating >= 1 && d.rating <= 5
           && d.createdAt == request.time
-          && d.visible == true;
+          && d.isVisible is bool
+          && (d.isVisible == false || autoPublish());
       }
-      allow read: if true;
+      // New reviews stay private until approved, unless automatic publishing is switched on.
+      allow read: if resource.data.get('isVisible', false) == true || can('reviews');
       allow create: if validPublicReview(request.resource.data) || can('reviews');
       allow update, delete: if can('reviews');
     }

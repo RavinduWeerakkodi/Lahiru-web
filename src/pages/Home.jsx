@@ -1,6 +1,7 @@
 
 import React from 'react';
 import { Helmet } from 'react-helmet';
+import { MotionConfig } from 'framer-motion';
 import { Toaster } from '@/components/ui/toaster';
 import Header from '@/components/Header';
 import Hero from '@/components/Hero';
@@ -15,7 +16,7 @@ import WhatsAppButton from '@/components/WhatsAppButton';
 
 function Home() {
     return (
-        <>
+        <MotionConfig reducedMotion="user">
             <Helmet>
                 <title>Murukku Machine Sri Lanka | Industrial Food Machinery Manufacturers</title>
                 <meta name="description" content="Leading manufacturer of Murukku making machines and food processing machinery in Sri Lanka. 15+ years of trust, custom solutions, and island-wide support." />
@@ -63,7 +64,7 @@ function Home() {
                 <WhatsAppButton />
                 <Toaster />
             </div>
-        </>
+        </MotionConfig>
     );
 }
 

@@ -4,6 +4,7 @@ import AuthGuard from "@/components/admin/AuthGuard";
 import AdminSidebar from "./AdminSidebar";
 import AdminHeader from "./AdminHeader";
 import { Outlet } from "react-router-dom";
+import { Toaster } from "@/components/ui/toaster";
 
 
 export default function AdminLayout() {
@@ -31,6 +32,7 @@ export default function AdminLayout() {
                         <Outlet />
                     </div>
                 </main>
+                <Toaster />
             </div>
         </AuthGuard>
     );
