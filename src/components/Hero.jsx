@@ -113,7 +113,7 @@ const Hero = () => {
           delay: 0.3
         }} className="relative w-full lg:max-w-xl lg:ml-auto">
           <div className="rounded-2xl overflow-hidden border border-gray-200">
-            <img src="/hero-machine.jpeg" alt="Stainless steel deep fryer with unloader by Lahiru Enterprises" width="1280" height="1094" className="w-full h-auto" />
+            <img src="/fryer-frying-murukku.webp" alt="Stainless steel deep fryer with unloader, frying murukku, by Lahiru Enterprises" width="1264" height="1264" className="w-full h-auto" />
           </div>
 
           <div className="absolute -bottom-8 -left-14 bg-[#8B0000] rounded-2xl px-6 py-4 hidden xl:block">

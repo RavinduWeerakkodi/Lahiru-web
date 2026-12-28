@@ -19,9 +19,9 @@ const Products = () => {
     {
       name: 'Deep Fryer with Unloader',
       description: 'Industrial-grade deep fryer in mild steel (MS) or stainless steel (SS), with temperature control and efficient oil circulation for perfect frying every time.',
-      features: ['Temperature control', 'Energy efficient', 'Safety features'],
+      features: ['Runs on diesel, kerosene, or gas', 'Temperature control', 'Energy efficient', 'Safety features'],
       images: [
-        { src: '/about-machine.webp', alt: 'Deep fryer with unloader frying murukku' },
+        { src: '/fryer-frying-murukku.webp', alt: 'Deep fryer with unloader frying murukku' },
         { src: '/hero-machine.jpeg', alt: 'Deep fryer with unloader, basket raised under the hood' }
       ]
     },

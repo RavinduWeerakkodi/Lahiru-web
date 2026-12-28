@@ -49,9 +49,11 @@ const About = () => {
 
           <motion.div {...fadeUp} className="lg:order-first">
             <img
-              src="/about-machine.webp"
-              alt="Stainless steel deep fryer with unloader, frying murukku, by Lahiru Enterprises"
-              className="rounded-2xl w-full aspect-[4/3] object-cover object-[center_75%]"
+              src="/hero-machine.jpeg"
+              alt="Deep fryer with unloader by Lahiru Enterprises, basket raised under the hood"
+              width="1280"
+              height="1094"
+              className="rounded-2xl w-full h-auto"
             />
           </motion.div>
         </div>
