@@ -5,6 +5,13 @@ import { Phone } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import { Button } from '@/components/ui/button';
 import { useSettings } from '@/context/SettingsContext';
+// Same figures as the About section; change both together
+const trustStats = [
+  { label: 'Years Experience', value: '15+' },
+  { label: 'Machines Sold', value: '500+' },
+  { label: 'Customers', value: '300+' }
+];
+
 const Hero = () => {
   const { settings, getWhatsAppLink } = useSettings();
 
@@ -15,7 +22,7 @@ const Hero = () => {
     trackWhatsAppClick({ sourcePage: 'hero_section', serviceName: 'Hero CTA' });
     window.open(getWhatsAppLink("Hello! I'm interested in getting a quote."), '_blank');
   };
-  return <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-white pt-24 pb-10 md:pt-20 md:pb-0">
+  return <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-white pt-24 pb-10 md:pt-24 md:pb-12">
     <div className="container mx-auto px-4 relative z-10">
       <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
         <motion.div initial={{
@@ -60,7 +67,7 @@ const Hero = () => {
           }} transition={{
             delay: 0.6
           }} className="text-base mb-6 md:mb-8 text-gray-600">
-            Trusted by 300+ food manufacturers across Sri Lanka for over 15 years.
+            Trusted by food manufacturers across Sri Lanka.
           </motion.p>
 
           <motion.div initial={{
@@ -100,6 +107,21 @@ const Hero = () => {
               <p className="font-semibold text-gray-900">Mon - Sat, 8:30AM - 5PM</p>
             </div>
           </motion.div>
+
+          <motion.dl initial={{
+            opacity: 0
+          }} animate={{
+            opacity: 1
+          }} transition={{
+            delay: 1.2
+          }} className="mt-6 pt-6 max-w-lg border-t border-gray-200 grid grid-cols-3 gap-4">
+            {trustStats.map((stat) => (
+              <div key={stat.label} className="flex flex-col-reverse justify-end">
+                <dt className="text-sm text-gray-600">{stat.label}</dt>
+                <dd className="font-poppins font-bold text-2xl text-gray-900">{stat.value}</dd>
+              </div>
+            ))}
+          </motion.dl>
         </motion.div>
 
         <motion.div initial={{
@@ -111,14 +133,9 @@ const Hero = () => {
         }} transition={{
           duration: 0.8,
           delay: 0.3
-        }} className="relative w-full lg:max-w-xl lg:ml-auto">
+        }} className="w-full lg:max-w-lg lg:ml-auto">
           <div className="rounded-2xl overflow-hidden border border-gray-200">
             <img src="/fryer-frying-murukku.webp" alt="Stainless steel deep fryer with unloader, frying murukku, by Lahiru Enterprises" width="1264" height="1264" className="w-full h-auto" />
-          </div>
-
-          <div className="absolute -bottom-8 -left-14 bg-[#8B0000] rounded-2xl px-6 py-4 hidden xl:block">
-            <p className="text-3xl leading-none font-bold text-white">15+</p>
-            <p className="mt-1 text-base text-white/90 font-medium">Years Experience</p>
           </div>
         </motion.div>
       </div>
