@@ -203,9 +203,9 @@ export default function Users() {
 
     const getRoleBadge = (role) => {
         switch (role) {
-            case 'admin': return <span className="bg-brand-gold/10 text-brand-gold px-2 py-1 rounded text-xs uppercase font-bold flex items-center gap-1"><FaUserCog /> Admin</span>;
-            case 'superadmin': return <span className="bg-purple-500/10 text-purple-400 px-2 py-1 rounded text-xs uppercase font-bold flex items-center gap-1"><FaUserShield /> Super Admin</span>; // Legacy support
-            default: return <span className="bg-white/5 text-brand-muted px-2 py-1 rounded text-xs uppercase font-bold flex items-center gap-1"><FaUserTie /> Editor</span>;
+            case 'admin': return <span className="bg-brand-accent/10 text-brand-accent px-2 py-1 rounded text-xs uppercase font-bold flex items-center gap-1"><FaUserCog /> Admin</span>;
+            case 'superadmin': return <span className="bg-purple-500/10 text-purple-700 px-2 py-1 rounded text-xs uppercase font-bold flex items-center gap-1"><FaUserShield /> Super Admin</span>; // Legacy support
+            default: return <span className="bg-zinc-100 text-brand-muted px-2 py-1 rounded text-xs uppercase font-bold flex items-center gap-1"><FaUserTie /> Editor</span>;
         }
     };
 
@@ -218,13 +218,13 @@ export default function Users() {
                 </div>
                 <button
                     onClick={openCreateModal}
-                    className="bg-brand-gold hover:bg-yellow-600 text-black font-bold py-2 px-4 rounded-lg flex items-center gap-2 transition-colors"
+                    className="bg-brand-accent hover:bg-brand-accent-light text-brand-bg font-bold min-h-[44px] px-4 rounded-lg flex items-center gap-2 transition-colors"
                 >
                     <FaPlus /> Create User
                 </button>
             </div>
 
-            <div className="bg-brand-surface/80 backdrop-blur-md border border-white/5 rounded-2xl overflow-hidden shadow-xl">
+            <div className="bg-brand-surface border border-zinc-200 rounded-2xl overflow-hidden shadow-sm">
                 {loading ? (
                     <div className="p-8 text-center text-brand-muted">Loading users...</div>
                 ) : users.length === 0 ? (
@@ -233,7 +233,7 @@ export default function Users() {
                     <div className="overflow-x-auto">
                         <table className="w-full text-left border-collapse">
                             <thead>
-                                <tr className="bg-white/5 text-brand-muted text-xs uppercase tracking-wider">
+                                <tr className="bg-zinc-100 text-brand-muted text-xs uppercase tracking-wider">
                                     <th className="px-6 py-4 font-semibold">User</th>
                                     <th className="px-6 py-4 font-semibold">Email</th>
                                     <th className="px-6 py-4 font-semibold">Role</th>
@@ -241,12 +241,12 @@ export default function Users() {
                                     <th className="px-6 py-4 font-semibold text-right">Actions</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-white/5">
+                            <tbody className="divide-y divide-zinc-200">
                                 {users.map((user) => (
-                                    <tr key={user.id} className="hover:bg-white/5 transition-colors">
+                                    <tr key={user.id} className="hover:bg-zinc-100 transition-colors">
                                         <td className="px-6 py-4">
                                             <div className="flex items-center gap-3">
-                                                <div className="w-8 h-8 rounded-full bg-gradient-to-br from-brand-gold/20 to-brand-gold/5 flex items-center justify-center text-brand-gold font-bold text-xs">
+                                                <div className="w-8 h-8 rounded-full bg-gradient-to-br from-brand-accent/20 to-brand-accent/5 flex items-center justify-center text-brand-accent font-bold text-xs">
                                                     {user.displayName ? user.displayName.charAt(0) : (user.email ? user.email.charAt(0).toUpperCase() : '?')}
                                                 </div>
                                                 <div className="flex flex-col">
@@ -265,7 +265,7 @@ export default function Users() {
                                                 {(user.role === 'admin' || user.role === 'superadmin') ? (
                                                     <span className="text-xs text-brand-muted">All Access</span>
                                                 ) : (Array.isArray(user.permissions) ? user.permissions : []).map(p => (
-                                                    <span key={p} className="text-[10px] bg-white/10 px-1.5 py-0.5 rounded text-brand-muted capitalize">{p}</span>
+                                                    <span key={p} className="text-[10px] bg-zinc-200 px-1.5 py-0.5 rounded text-brand-muted capitalize">{p}</span>
                                                 ))}
                                             </div>
                                         </td>
@@ -273,7 +273,7 @@ export default function Users() {
                                             <div className="flex items-center justify-end gap-2">
                                                 <button
                                                     onClick={() => openEditModal(user)}
-                                                    className="p-2 text-brand-muted hover:text-white bg-white/5 hover:bg-white/10 rounded-lg transition-colors"
+                                                    className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-brand-muted hover:text-brand-text bg-zinc-100 hover:bg-zinc-200 rounded-lg transition-colors"
                                                     title="Edit User"
                                                 >
                                                     <FaEdit size={14} />
@@ -281,9 +281,9 @@ export default function Users() {
                                                 <button
                                                     onClick={() => openDeleteModal(user)}
                                                     disabled={user.email === currentUser?.email}
-                                                    className={`p-2 rounded-lg transition-colors ${user.email === currentUser?.email
-                                                            ? 'text-brand-muted bg-white/5 cursor-not-allowed opacity-50'
-                                                            : 'text-red-400 hover:text-red-300 bg-red-500/10 hover:bg-red-500/20'
+                                                    className={`min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg transition-colors ${user.email === currentUser?.email
+                                                            ? 'text-brand-muted bg-zinc-100 cursor-not-allowed opacity-50'
+                                                            : 'text-red-700 hover:text-red-800 bg-red-500/10 hover:bg-red-500/20'
                                                         }`}
                                                     title={user.email === currentUser?.email ? "You cannot delete yourself" : "Delete User"}
                                                 >
@@ -301,13 +301,13 @@ export default function Users() {
 
             {/* CREATE/EDIT USER MODAL */}
             {isModalOpen && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-                    <div className="bg-brand-surface border border-white/10 rounded-2xl w-full max-w-md shadow-2xl overflow-hidden">
-                        <div className="px-6 py-4 border-b border-white/10 flex justify-between items-center bg-white/5">
+                <div className="fixed inset-0 z-[110] flex items-center justify-center bg-zinc-900/60 backdrop-blur-sm p-4">
+                    <div className="bg-brand-surface border border-zinc-200 rounded-2xl w-full max-w-md shadow-2xl overflow-hidden">
+                        <div className="px-6 py-4 border-b border-zinc-200 flex justify-between items-center bg-zinc-100">
                             <h2 className="text-xl font-bold text-brand-text flex items-center gap-2">
                                 <FaUser /> {editingUser ? 'Edit User' : 'Create New User'}
                             </h2>
-                            <button onClick={() => setIsModalOpen(false)} className="text-brand-muted hover:text-brand-text transition-colors"><FaTimes /></button>
+                            <button onClick={() => setIsModalOpen(false)} aria-label="Close" className="w-11 h-11 inline-flex items-center justify-center text-brand-muted hover:text-brand-text transition-colors"><FaTimes /></button>
                         </div>
 
                         <form onSubmit={handleFormSubmit} className="p-6 space-y-4">
@@ -318,7 +318,7 @@ export default function Users() {
                                     name="displayName"
                                     value={formData.displayName}
                                     onChange={handleInputChange}
-                                    className="w-full bg-black/20 border border-white/10 rounded-lg px-3 py-2 text-brand-text focus:border-brand-gold outline-none"
+                                    className="w-full bg-zinc-50 border border-zinc-300 rounded-lg px-3 py-3 text-brand-text focus:border-brand-accent outline-none"
                                     required
                                 />
                             </div>
@@ -330,7 +330,7 @@ export default function Users() {
                                     value={formData.email}
                                     onChange={handleInputChange}
                                     disabled={!!editingUser} // Cannot change email in edit mode (simple version)
-                                    className={`w-full bg-black/20 border border-white/10 rounded-lg px-3 py-2 text-brand-text focus:border-brand-gold outline-none ${editingUser ? 'opacity-50 cursor-not-allowed' : ''}`}
+                                    className={`w-full bg-zinc-50 border border-zinc-300 rounded-lg px-3 py-3 text-brand-text focus:border-brand-accent outline-none ${editingUser ? 'opacity-50 cursor-not-allowed' : ''}`}
                                     required
                                 />
                                 {editingUser && <p className="text-xs text-brand-muted mt-1">Email cannot be changed.</p>}
@@ -344,7 +344,7 @@ export default function Users() {
                                         name="password"
                                         value={formData.password}
                                         onChange={handleInputChange}
-                                        className="w-full bg-black/20 border border-white/10 rounded-lg px-3 py-2 text-brand-text focus:border-brand-gold outline-none"
+                                        className="w-full bg-zinc-50 border border-zinc-300 rounded-lg px-3 py-3 text-brand-text focus:border-brand-accent outline-none"
                                         required
                                         minLength={6}
                                     />
@@ -358,7 +358,7 @@ export default function Users() {
                                         name="role"
                                         value={formData.role}
                                         onChange={handleInputChange}
-                                        className="w-full bg-black/20 border border-white/10 rounded-lg px-3 py-2 text-brand-text focus:border-brand-gold outline-none"
+                                        className="w-full bg-zinc-50 border border-zinc-300 rounded-lg px-3 py-3 text-brand-text focus:border-brand-accent outline-none"
                                     >
                                         <option value="editor">Editor</option>
                                         <option value="admin">Admin</option>
@@ -367,11 +367,11 @@ export default function Users() {
                             </div>
 
                             {formData.role === 'editor' && (
-                                <div className="mt-2 p-3 bg-white/5 rounded-lg border border-white/5">
+                                <div className="mt-2 p-3 bg-zinc-100 rounded-lg border border-zinc-200">
                                     <label className="block text-xs font-bold text-brand-muted mb-2 uppercase tracking-wider">Module Permissions</label>
                                     <div className="space-y-2">
                                         <label className="flex items-center gap-2 cursor-pointer select-none">
-                                            <input type="checkbox" checked={formData.permissions.dashboard} disabled className="accent-brand-gold" />
+                                            <input type="checkbox" checked={formData.permissions.dashboard} disabled className="accent-brand-accent" />
                                             <span className="text-sm text-brand-text opacity-50">Dashboard (Required)</span>
                                         </label>
                                         <label className="flex items-center gap-2 cursor-pointer select-none">
@@ -379,7 +379,7 @@ export default function Users() {
                                                 type="checkbox"
                                                 checked={formData.permissions.inquiries}
                                                 onChange={() => handlePermissionChange('inquiries')}
-                                                className="accent-brand-gold w-4 h-4 rounded"
+                                                className="accent-brand-accent w-4 h-4 rounded"
                                             />
                                             <span className="text-sm text-brand-text">WhatsApp Clicks</span>
                                         </label>
@@ -388,7 +388,7 @@ export default function Users() {
                                                 type="checkbox"
                                                 checked={formData.permissions.reviews}
                                                 onChange={() => handlePermissionChange('reviews')}
-                                                className="accent-brand-gold w-4 h-4 rounded"
+                                                className="accent-brand-accent w-4 h-4 rounded"
                                             />
                                             <span className="text-sm text-brand-text">Reviews</span>
                                         </label>
@@ -397,7 +397,7 @@ export default function Users() {
                                                 type="checkbox"
                                                 checked={formData.permissions.settings}
                                                 onChange={() => handlePermissionChange('settings')}
-                                                className="accent-brand-gold w-4 h-4 rounded"
+                                                className="accent-brand-accent w-4 h-4 rounded"
                                             />
                                             <span className="text-sm text-brand-text">Settings</span>
                                         </label>
@@ -406,7 +406,7 @@ export default function Users() {
                                                 type="checkbox"
                                                 checked={formData.permissions.users}
                                                 onChange={() => handlePermissionChange('users')}
-                                                className="accent-brand-gold w-4 h-4 rounded"
+                                                className="accent-brand-accent w-4 h-4 rounded"
                                             />
                                             <span className="text-sm text-brand-text">Users</span>
                                         </label>
@@ -415,25 +415,25 @@ export default function Users() {
                             )}
 
                             {formData.role === 'admin' && (
-                                <div className="mt-2 p-3 bg-brand-gold/5 rounded-lg border border-brand-gold/20">
-                                    <p className="text-sm text-brand-gold flex items-center gap-2">
+                                <div className="mt-2 p-3 bg-brand-accent/5 rounded-lg border border-brand-accent/20">
+                                    <p className="text-sm text-brand-accent flex items-center gap-2">
                                         <FaUserCog /> Admin has full access to all modules.
                                     </p>
                                 </div>
                             )}
 
-                            <div className="flex gap-3 pt-4 border-t border-white/10">
+                            <div className="flex gap-3 pt-4 border-t border-zinc-200">
                                 <button
                                     type="button"
                                     onClick={() => setIsModalOpen(false)}
-                                    className="flex-1 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-brand-text font-medium transition-colors"
+                                    className="flex-1 min-h-[44px] rounded-lg bg-zinc-100 hover:bg-zinc-200 text-brand-text font-medium transition-colors"
                                 >
                                     Cancel
                                 </button>
                                 <button
                                     type="submit"
                                     disabled={creating}
-                                    className="flex-1 py-2 rounded-lg bg-brand-gold hover:bg-yellow-600 text-black font-bold transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+                                    className="flex-1 min-h-[44px] rounded-lg bg-brand-accent hover:bg-brand-accent-light text-brand-bg font-bold transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
                                 >
                                     {creating ? <FaSpinner className="animate-spin" /> : <><FaCheck /> {editingUser ? 'Update' : 'Create'}</>}
                                 </button>
@@ -445,25 +445,25 @@ export default function Users() {
 
             {/* DELETE CONFIRMATION MODAL */}
             {isDeleteModalOpen && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-                    <div className="bg-brand-surface border border-white/10 rounded-2xl w-full max-w-sm shadow-2xl p-6 text-center">
+                <div className="fixed inset-0 z-[110] flex items-center justify-center bg-zinc-900/60 backdrop-blur-sm p-4">
+                    <div className="bg-brand-surface border border-zinc-200 rounded-2xl w-full max-w-sm shadow-2xl p-6 text-center">
                         <div className="mx-auto w-12 h-12 bg-red-500/20 text-red-500 rounded-full flex items-center justify-center mb-4">
                             <FaExclamationTriangle size={24} />
                         </div>
-                        <h3 className="text-xl font-bold text-white mb-2">Delete User?</h3>
+                        <h3 className="text-xl font-bold text-brand-text mb-2">Delete User?</h3>
                         <p className="text-brand-muted mb-6">
                             Are you sure you want to delete <strong>{userToDelete?.displayName}</strong>? This action cannot be undone.
                         </p>
                         <div className="flex gap-3">
                             <button
                                 onClick={() => setIsDeleteModalOpen(false)}
-                                className="flex-1 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-brand-text font-medium transition-colors"
+                                className="flex-1 min-h-[44px] rounded-lg bg-zinc-100 hover:bg-zinc-200 text-brand-text font-medium transition-colors"
                             >
                                 Cancel
                             </button>
                             <button
                                 onClick={confirmDelete}
-                                className="flex-1 py-2 rounded-lg bg-red-500 hover:bg-red-600 text-white font-bold transition-colors"
+                                className="flex-1 min-h-[44px] rounded-lg bg-red-500 hover:bg-red-600 text-white font-bold transition-colors"
                             >
                                 Delete
                             </button>

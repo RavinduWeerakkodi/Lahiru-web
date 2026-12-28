@@ -103,9 +103,9 @@ export default function Settings() {
 
             <form onSubmit={handleSave} className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 {/* Contact Information */}
-                <div className="p-6 rounded-2xl bg-brand-surface/80 backdrop-blur-md border border-white/5 shadow-xl">
+                <div className="p-6 rounded-2xl bg-brand-surface border border-zinc-200 shadow-sm">
                     <h2 className="text-xl font-semibold text-brand-text mb-6 flex items-center gap-2">
-                        <FaPhone className="text-brand-gold" /> Contact Details
+                        <FaPhone className="text-brand-accent" /> Contact Details
                     </h2>
 
                     <div className="space-y-4">
@@ -118,7 +118,7 @@ export default function Settings() {
                                 name="contactEmail"
                                 value={settings.contactEmail}
                                 onChange={handleChange}
-                                className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-3 text-brand-text focus:border-brand-gold focus:outline-none transition-colors"
+                                className="w-full bg-zinc-50 border border-zinc-300 rounded-lg px-4 py-3 text-brand-text focus:border-brand-accent focus:outline-none transition-colors"
                             />
                         </div>
 
@@ -132,7 +132,7 @@ export default function Settings() {
                                     name="contactPhone1"
                                     value={settings.contactPhone1}
                                     onChange={handleChange}
-                                    className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-3 text-brand-text focus:border-brand-gold focus:outline-none transition-colors"
+                                    className="w-full bg-zinc-50 border border-zinc-300 rounded-lg px-4 py-3 text-brand-text focus:border-brand-accent focus:outline-none transition-colors"
                                 />
                             </div>
                             <div>
@@ -145,7 +145,7 @@ export default function Settings() {
                                     value={settings.contactPhone2}
                                     onChange={handleChange}
                                     placeholder="Optional"
-                                    className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-3 text-brand-text focus:border-brand-gold focus:outline-none transition-colors"
+                                    className="w-full bg-zinc-50 border border-zinc-300 rounded-lg px-4 py-3 text-brand-text focus:border-brand-accent focus:outline-none transition-colors"
                                 />
                             </div>
                         </div>
@@ -160,7 +160,7 @@ export default function Settings() {
                                 value={settings.contactAddress}
                                 onChange={handleChange}
                                 placeholder="123 Street Name, City, Country"
-                                className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-3 text-brand-text focus:border-brand-gold focus:outline-none transition-colors resize-none"
+                                className="w-full bg-zinc-50 border border-zinc-300 rounded-lg px-4 py-3 text-brand-text focus:border-brand-accent focus:outline-none transition-colors resize-none"
                             ></textarea>
                         </div>
 
@@ -174,7 +174,7 @@ export default function Settings() {
                                 value={settings.contactMapLink}
                                 onChange={handleChange}
                                 placeholder="https://maps.app.goo.gl/..."
-                                className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-3 text-brand-text focus:border-brand-gold focus:outline-none transition-colors"
+                                className="w-full bg-zinc-50 border border-zinc-300 rounded-lg px-4 py-3 text-brand-text focus:border-brand-accent focus:outline-none transition-colors"
                             />
                         </div>
 
@@ -188,7 +188,7 @@ export default function Settings() {
                                 value={settings.whatsappNumber}
                                 onChange={handleChange}
                                 placeholder="947..."
-                                className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-3 text-brand-text focus:border-brand-gold focus:outline-none transition-colors"
+                                className="w-full bg-zinc-50 border border-zinc-300 rounded-lg px-4 py-3 text-brand-text focus:border-brand-accent focus:outline-none transition-colors"
                             />
                             <p className="text-[10px] text-brand-muted mt-1">Used for floating buttons and CTA links.</p>
                         </div>
@@ -197,9 +197,9 @@ export default function Settings() {
 
                 {/* Social Media & System */}
                 <div className="space-y-8">
-                    <div className="p-6 rounded-2xl bg-brand-surface/80 backdrop-blur-md border border-white/5 shadow-xl">
+                    <div className="p-6 rounded-2xl bg-brand-surface border border-zinc-200 shadow-sm">
                         <h2 className="text-xl font-semibold text-brand-text mb-6 flex items-center gap-2">
-                            <FaGlobe className="text-brand-gold" /> Social Media
+                            <FaGlobe className="text-brand-accent" /> Social Media
                         </h2>
 
                         <div className="space-y-4">
@@ -213,7 +213,7 @@ export default function Settings() {
                                     value={settings.social.facebook}
                                     onChange={handleChange}
                                     placeholder="https://facebook.com/..."
-                                    className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-3 text-brand-text focus:border-brand-gold focus:outline-none transition-colors"
+                                    className="w-full bg-zinc-50 border border-zinc-300 rounded-lg px-4 py-3 text-brand-text focus:border-brand-accent focus:outline-none transition-colors"
                                 />
                             </div>
                             <div>
@@ -226,7 +226,7 @@ export default function Settings() {
                                     value={settings.social.instagram}
                                     onChange={handleChange}
                                     placeholder="https://instagram.com/..."
-                                    className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-3 text-brand-text focus:border-brand-gold focus:outline-none transition-colors"
+                                    className="w-full bg-zinc-50 border border-zinc-300 rounded-lg px-4 py-3 text-brand-text focus:border-brand-accent focus:outline-none transition-colors"
                                 />
                             </div>
                             <div>
@@ -239,17 +239,17 @@ export default function Settings() {
                                     value={settings.social.linkedin}
                                     onChange={handleChange}
                                     placeholder="https://linkedin.com/..."
-                                    className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-3 text-brand-text focus:border-brand-gold focus:outline-none transition-colors"
+                                    className="w-full bg-zinc-50 border border-zinc-300 rounded-lg px-4 py-3 text-brand-text focus:border-brand-accent focus:outline-none transition-colors"
                                 />
                             </div>
                         </div>
                     </div>
 
-                    <div className="p-6 rounded-2xl bg-brand-surface/80 backdrop-blur-md border border-white/5 shadow-xl">
+                    <div className="p-6 rounded-2xl bg-brand-surface border border-zinc-200 shadow-sm">
                         <h2 className="text-xl font-semibold text-brand-text mb-6 flex items-center gap-2">
-                            <FaTools className="text-brand-gold" /> System
+                            <FaTools className="text-brand-accent" /> System
                         </h2>
-                        <div className="flex items-center gap-4 p-4 bg-brand-bg/50 rounded-xl border border-white/5">
+                        <div className="flex items-center gap-4 p-4 bg-brand-bg/50 rounded-xl border border-zinc-200">
                             <div className="flex-grow">
                                 <label className="text-sm font-bold text-brand-text block">Maintenance Mode</label>
                                 <p className="text-xs text-brand-muted">Temporarily disable the public facing site.</p>
@@ -262,7 +262,7 @@ export default function Settings() {
                                     onChange={handleChange}
                                     className="sr-only peer"
                                 />
-                                <div className="w-11 h-6 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-gold"></div>
+                                <div className="w-11 h-6 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-accent"></div>
                             </label>
                         </div>
                     </div>
@@ -272,7 +272,7 @@ export default function Settings() {
                     <button
                         type="submit"
                         disabled={saving}
-                        className="flex items-center gap-2 bg-brand-gold text-brand-bg font-bold px-8 py-4 rounded-xl hover:bg-brand-gold-light transition-all disabled:opacity-50 shadow-lg shadow-brand-gold/10"
+                        className="flex items-center gap-2 bg-brand-accent text-brand-bg font-bold px-8 py-4 rounded-xl hover:bg-brand-accent-light transition-all disabled:opacity-50 shadow-lg shadow-brand-accent/10"
                     >
                         {saving ? "Saving..." : <><FaSave /> Save Changes</>}
                     </button>

@@ -1,37 +1,22 @@
-
-import React, { useState, useEffect } from "react";
+import React from "react";
 import AuthGuard from "@/components/admin/AuthGuard";
 import AdminSidebar from "./AdminSidebar";
 import AdminHeader from "./AdminHeader";
 import { Outlet } from "react-router-dom";
 import { Toaster } from "@/components/ui/toaster";
 
-
 export default function AdminLayout() {
-    const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-
-    // Auto-close sidebar when switching to desktop
-    useEffect(() => {
-        const handleResize = () => {
-            if (window.innerWidth >= 1024) {
-                setIsSidebarOpen(false);
-            }
-        };
-        window.addEventListener('resize', handleResize);
-        return () => window.removeEventListener('resize', handleResize);
-    }, []);
-
     return (
         <AuthGuard>
-            <div className="min-h-screen font-sans text-brand-text bg-brand-bg lg:flex">
-                <AdminSidebar isOpen={isSidebarOpen} setIsOpen={setIsSidebarOpen} />
-
-                <main className="flex-grow min-h-screen transition-all duration-300 w-full p-4 md:p-8">
-                    <AdminHeader onMenuClick={() => setIsSidebarOpen(!isSidebarOpen)} />
-                    <div className="max-w-[1600px] mx-auto">
+            <div className="min-h-screen font-sans text-brand-text bg-brand-bg">
+                <AdminHeader />
+                {/* Bottom padding keeps content clear of the mobile tab bar */}
+                <div className="flex pb-24 md:pb-0">
+                    <AdminSidebar />
+                    <main className="flex-1 min-w-0 w-full max-w-7xl mx-auto p-4 sm:p-6 lg:p-8">
                         <Outlet />
-                    </div>
-                </main>
+                    </main>
+                </div>
                 <Toaster />
             </div>
         </AuthGuard>

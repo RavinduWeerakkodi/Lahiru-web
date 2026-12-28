@@ -51,18 +51,18 @@ export default function WhatsAppClicks() {
                     <h1 className="text-3xl font-bold text-brand-text">WhatsApp Clicks</h1>
                     <p className="text-brand-muted mt-1">Real-time logs of customer WhatsApp interactions.</p>
                 </div>
-                <div className="px-4 py-2 bg-brand-surface border border-white/10 rounded-lg">
-                    <span className="text-2xl font-bold text-brand-gold mr-2">{clicks.length}</span>
+                <div className="px-4 py-2 bg-brand-surface border border-zinc-200 rounded-lg">
+                    <span className="text-2xl font-bold text-brand-accent mr-2">{clicks.length}</span>
                     <span className="text-brand-muted text-sm uppercase tracking-wide">Total Clicks</span>
                 </div>
             </div>
 
-            <div className="bg-brand-surface/80 backdrop-blur-md border border-white/5 rounded-2xl overflow-hidden shadow-xl">
+            <div className="bg-brand-surface border border-zinc-200 rounded-2xl overflow-hidden shadow-sm">
                 {loading ? (
                     <div className="p-8 text-center text-brand-muted">Loading logs...</div>
                 ) : clicks.length === 0 ? (
                     <div className="p-12 text-center">
-                        <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-white/5 mb-4">
+                        <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-zinc-100 mb-4">
                             <FaWhatsapp className="text-3xl text-brand-muted" />
                         </div>
                         <p className="text-brand-muted text-lg">No WhatsApp clicks recorded yet.</p>
@@ -71,7 +71,7 @@ export default function WhatsAppClicks() {
                     <div className="overflow-x-auto">
                         <table className="w-full text-left border-collapse">
                             <thead>
-                                <tr className="bg-white/5 text-brand-muted text-xs uppercase tracking-wider">
+                                <tr className="bg-zinc-100 text-brand-muted text-xs uppercase tracking-wider">
                                     <th className="px-6 py-4 font-semibold">Time</th>
                                     <th className="px-6 py-4 font-semibold">Service / CTA</th>
                                     <th className="px-6 py-4 font-semibold">Source Page</th>
@@ -80,9 +80,9 @@ export default function WhatsAppClicks() {
                                     <th className="px-6 py-4 text-right">Actions</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-white/5">
+                            <tbody className="divide-y divide-zinc-200">
                                 {clicks.map((click) => (
-                                    <tr key={click.id} className="hover:bg-white/5 transition-colors group">
+                                    <tr key={click.id} className="hover:bg-zinc-100 transition-colors group">
                                         <td className="px-6 py-4 text-brand-muted text-sm whitespace-nowrap">
                                             {formatDate(click.createdAt)}
                                         </td>
@@ -107,7 +107,7 @@ export default function WhatsAppClicks() {
                                         <td className="px-6 py-4 text-right">
                                             <button
                                                 onClick={() => handleDelete(click.id)}
-                                                className="p-2 text-brand-muted hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-colors opacity-0 group-hover:opacity-100"
+                                                className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-brand-muted hover:text-red-800 hover:bg-red-500/10 rounded-lg transition-colors"
                                                 title="Delete Log"
                                             >
                                                 <FaTrash />

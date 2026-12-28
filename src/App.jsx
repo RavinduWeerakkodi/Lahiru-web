@@ -3,12 +3,13 @@ import React, { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import Home from '@/pages/Home';
 import { SettingsProvider } from '@/context/SettingsContext';
-import { trackVisitor } from '@/lib/tracking';
+import { trackVisitor, trackVisit } from '@/lib/tracking';
 import { useEffect } from 'react';
 
 // Admin pages load only when opened, so public visitors don't download them
 const Login = lazy(() => import('@/pages/admin/Login'));
 const Dashboard = lazy(() => import('@/pages/admin/Dashboard'));
+const Analytics = lazy(() => import('@/pages/admin/Analytics'));
 const WhatsAppClicks = lazy(() => import('@/pages/admin/WhatsAppClicks'));
 const Reviews = lazy(() => import('@/pages/admin/Reviews'));
 const Users = lazy(() => import('@/pages/admin/Users'));
@@ -19,6 +20,7 @@ const AdminLayout = lazy(() => import('@/components/admin/layout/AdminLayout'));
 function App() {
   useEffect(() => {
     trackVisitor();
+    return trackVisit();
   }, []);
 
   return (
@@ -33,6 +35,7 @@ function App() {
           {/* Admin Routes */}
           <Route path="/admin" element={<AdminLayout />}>
             <Route index element={<Dashboard />} />
+            <Route path="analytics" element={<Analytics />} />
             <Route path="inquiries" element={<WhatsAppClicks />} />
             <Route path="reviews" element={<Reviews />} />
             <Route path="users" element={<Users />} />

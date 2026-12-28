@@ -64,6 +64,27 @@ test('visitors can count one visit at a time, today only', async () => {
   await denied(getDoc(doc(pub, 'daily_stats', today)));
 });
 
+test('visitors can record one valid visit and keep only that visit active', async () => {
+  const start = (over = {}) => ({ startedAt: serverTimestamp(), lastActiveAt: serverTimestamp(), prev: '', device: 'mobile', browser: 'chrome', country: 'LK', whatsapp: 0, ...over });
+  const visits = (db) => collection(db, 'visits');
+  const added = await addDoc(visits(pub), start());
+  await ok(addDoc(visits(pub), start({ prev: today, country: 'unknown', whatsapp: 1 })));
+  for (const bad of [{ prev: 'x' }, { device: 'tv' }, { browser: '<b>' }, { country: 'Sri Lanka' }, { country: 5 }, { whatsapp: 50 }, { extra: 1 }, { startedAt: new Date(0) }]) {
+    await denied(addDoc(visits(pub), start(bad)));
+  }
+  await ok(updateDoc(added, { lastActiveAt: serverTimestamp() }));
+  await ok(updateDoc(added, { lastActiveAt: serverTimestamp(), whatsapp: increment(1) }));
+  await denied(updateDoc(added, { lastActiveAt: serverTimestamp(), whatsapp: increment(5) }));
+  await denied(updateDoc(added, { lastActiveAt: serverTimestamp(), whatsapp: increment(-1) }));
+  await denied(updateDoc(added, { lastActiveAt: serverTimestamp(), country: 'US' }));
+  await denied(getDocs(visits(pub)));
+  await denied(getDocs(visits(stranger)));
+  await denied(getDocs(visits(usersEditor)));
+  assert.equal((await getDocs(visits(editor))).size, 2);
+  await denied(deleteDoc(added));
+  await denied(deleteDoc(doc(admin, 'visits', added.id))); // younger than 90 days
+});
+
 test('visitors can submit valid reviews and clicks only', async () => {
   await ok(addDoc(collection(pub, 'reviews'), review()));
   await denied(addDoc(collection(pub, 'reviews'), review({ rating: 9 })));

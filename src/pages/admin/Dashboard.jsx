@@ -5,11 +5,11 @@ import { cleanupOldData } from "@/lib/tracking";
 import { collection, onSnapshot, query, getDocs, orderBy, limit } from "firebase/firestore";
 import { LineChart, Line, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 
-const COLORS = ['#fbbf24', '#f472b6', '#a78bfa', '#38bdf8', '#34d399', '#fb7185', '#818cf8'];
+const COLORS = ['#b45309', '#be185d', '#6d28d9', '#0369a1', '#047857', '#be123c', '#4338ca'];
 
 function StatCard({ title, count, color, valueSize = "text-3xl", textColor }) {
     return (
-        <div className="p-6 rounded-xl bg-brand-surface/80 backdrop-blur-md border border-white/5 shadow-sm">
+        <div className="p-6 rounded-xl bg-brand-surface border border-zinc-200 shadow-sm">
             <h3 className="text-xs font-bold text-brand-muted uppercase tracking-wider mb-2">{title}</h3>
             <p
                 className={`${valueSize} font-bold ${color ? color : ''} truncate`}
@@ -203,8 +203,8 @@ export default function Dashboard() {
         <div>
             {/* Custom Styles for Recharts Tooltip */}
             <style>{`
-                .recharts-tooltip-cursor { stroke: rgba(255, 255, 255, 0.1) !important; }
-                .recharts-default-tooltip { background-color: #1a1a1a !important; border-color: #333 !important; }
+                .recharts-tooltip-cursor { stroke: #d4d4d8 !important; }
+                .recharts-default-tooltip { background-color: #fcfcfd !important; border-color: #e4e4e7 !important; }
             `}</style>
 
             <div className="mb-10">
@@ -222,35 +222,35 @@ export default function Dashboard() {
                         textColor={COLORS[idx % COLORS.length]}
                     />
                 ))}
-                <StatCard title="Total WhatsApp Clicks" count={stats.inquiries} textColor="#fbbf24" />
+                <StatCard title="Total WhatsApp Clicks" count={stats.inquiries} textColor="#b45309" />
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-                <StatCard title="Top Language" count={stats.topLanguage} textColor="#38bdf8" valueSize="text-2xl" />
-                <StatCard title="Top Source" count={stats.topSource} textColor="#34d399" valueSize="text-xl" />
+                <StatCard title="Top Language" count={stats.topLanguage} textColor="#0369a1" valueSize="text-2xl" />
+                <StatCard title="Top Source" count={stats.topSource} textColor="#047857" valueSize="text-xl" />
             </div>
 
             {/* VISITOR ANALYTICS */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
-                <div className="p-6 rounded-2xl bg-brand-surface/80 backdrop-blur-md border border-white/5 shadow-xl">
+                <div className="p-6 rounded-2xl bg-brand-surface border border-zinc-200 shadow-sm">
                     <div className="flex justify-between items-center mb-6">
                         <h2 className="text-xl font-semibold text-brand-text">Daily Visitors (14 Days)</h2>
-                        <span className="text-xs text-brand-muted bg-white/5 px-2 py-1 rounded">Unique Visits</span>
+                        <span className="text-xs text-brand-muted bg-zinc-100 px-2 py-1 rounded">Unique Visits</span>
                     </div>
                     <div className="h-[300px] w-full">
                         <ResponsiveContainer width="100%" height="100%">
                             <LineChart data={visitorStats}>
-                                <CartesianGrid strokeDasharray="3 3" stroke="#ffffff10" vertical={false} />
-                                <XAxis dataKey="date" stroke="#888" fontSize={12} tickLine={false} axisLine={false} dy={10} />
-                                <YAxis stroke="#888" fontSize={12} tickLine={false} axisLine={false} dx={-10} />
-                                <Tooltip contentStyle={{ backgroundColor: '#0f172a', border: '1px solid #1e293b', borderRadius: '8px', color: '#fff' }} cursor={{ stroke: 'rgba(255,255,255,0.05)' }} />
-                                <Line type="monotone" dataKey="visitors" stroke="#34d399" strokeWidth={3} dot={{ r: 4, fill: '#34d399' }} activeDot={{ r: 6 }} name="Unique Visitors" />
+                                <CartesianGrid strokeDasharray="3 3" stroke="#e4e4e7" vertical={false} />
+                                <XAxis dataKey="date" stroke="#5b5b64" fontSize={12} tickLine={false} axisLine={false} dy={10} />
+                                <YAxis stroke="#5b5b64" fontSize={12} tickLine={false} axisLine={false} dx={-10} />
+                                <Tooltip contentStyle={{ backgroundColor: '#fcfcfd', border: '1px solid #e4e4e7', borderRadius: '8px', color: '#18181b' }} cursor={{ stroke: '#d4d4d8' }} />
+                                <Line type="monotone" dataKey="visitors" stroke="#047857" strokeWidth={3} dot={{ r: 4, fill: '#047857' }} activeDot={{ r: 6 }} name="Unique Visitors" />
                             </LineChart>
                         </ResponsiveContainer>
                     </div>
                 </div>
 
-                <div className="p-6 rounded-2xl bg-brand-surface/80 backdrop-blur-md border border-white/5 shadow-xl flex flex-col">
+                <div className="p-6 rounded-2xl bg-brand-surface border border-zinc-200 shadow-sm flex flex-col">
                     <h2 className="text-xl font-semibold mb-6 text-brand-text">Audience Breakdown</h2>
                     <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div className="h-[250px] relative">
@@ -262,7 +262,7 @@ export default function Dashboard() {
                                             <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                                         ))}
                                     </Pie>
-                                    <Tooltip contentStyle={{ backgroundColor: '#0f172a', border: 'none', borderRadius: '8px' }} />
+                                    <Tooltip contentStyle={{ backgroundColor: '#fcfcfd', border: 'none', borderRadius: '8px' }} />
                                     <Legend verticalAlign="bottom" height={36} />
                                 </PieChart>
                             </ResponsiveContainer>
@@ -278,7 +278,7 @@ export default function Dashboard() {
                                             <Cell key={`cell-${index}`} fill={COLORS[(index + 2) % COLORS.length]} />
                                         ))}
                                     </Pie>
-                                    <Tooltip contentStyle={{ backgroundColor: '#0f172a', border: 'none', borderRadius: '8px' }} />
+                                    <Tooltip contentStyle={{ backgroundColor: '#fcfcfd', border: 'none', borderRadius: '8px' }} />
                                     <Legend verticalAlign="bottom" height={36} />
                                 </PieChart>
                             </ResponsiveContainer>
@@ -289,17 +289,17 @@ export default function Dashboard() {
             </div>
 
             {/* INQUIRY TRENDS */}
-            <div className="mb-8 p-6 rounded-2xl bg-brand-surface/80 backdrop-blur-md border border-white/5 shadow-xl">
+            <div className="mb-8 p-6 rounded-2xl bg-brand-surface border border-zinc-200 shadow-sm">
                 <h2 className="text-xl font-semibold mb-6 text-brand-text">WhatsApp Clicks (7 Days)</h2>
                 <div className="h-[300px] w-full">
                     <ResponsiveContainer width="100%" height="100%">
                         <LineChart data={chartData}>
-                            <CartesianGrid strokeDasharray="3 3" stroke="#ffffff10" vertical={false} />
-                            <XAxis dataKey="shortDate" stroke="#888" fontSize={12} tickLine={false} axisLine={false} dy={10} />
-                            <YAxis stroke="#888" fontSize={12} tickLine={false} axisLine={false} dx={-10} />
-                            <Tooltip contentStyle={{ backgroundColor: '#0f172a', border: '1px solid #1e293b', borderRadius: '8px', color: '#fff' }} itemStyle={{ color: '#ccc' }} />
+                            <CartesianGrid strokeDasharray="3 3" stroke="#e4e4e7" vertical={false} />
+                            <XAxis dataKey="shortDate" stroke="#5b5b64" fontSize={12} tickLine={false} axisLine={false} dy={10} />
+                            <YAxis stroke="#5b5b64" fontSize={12} tickLine={false} axisLine={false} dx={-10} />
+                            <Tooltip contentStyle={{ backgroundColor: '#fcfcfd', border: '1px solid #e4e4e7', borderRadius: '8px', color: '#18181b' }} itemStyle={{ color: '#3f3f46' }} />
                             <Legend wrapperStyle={{ paddingTop: '20px' }} />
-                            <Line type="monotone" dataKey="total" stroke="#fbbf24" strokeWidth={3} dot={{ r: 4, fill: '#fbbf24' }} name="Total Inquiries" activeDot={{ r: 6 }} />
+                            <Line type="monotone" dataKey="total" stroke="#b45309" strokeWidth={3} dot={{ r: 4, fill: '#b45309' }} name="Total Inquiries" activeDot={{ r: 6 }} />
                             {services.map((service, idx) => (
                                 <Line
                                     key={service.id}
@@ -317,12 +317,12 @@ export default function Dashboard() {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                <div className="lg:col-span-2 p-6 rounded-2xl bg-brand-surface/80 backdrop-blur-md border border-white/5 shadow-xl">
+                <div className="lg:col-span-2 p-6 rounded-2xl bg-brand-surface border border-zinc-200 shadow-sm">
                     <h2 className="text-xl font-semibold mb-4 text-brand-text">Recent WhatsApp Clicks</h2>
                     <div className="overflow-x-auto">
                         <table className="w-full text-left border-collapse">
                             <thead>
-                                <tr className="text-brand-muted text-xs uppercase tracking-wider border-b border-white/10">
+                                <tr className="text-brand-muted text-xs uppercase tracking-wider border-b border-zinc-200">
                                     <th className="pb-3 pl-2">Source</th>
                                     <th className="pb-3">Lang</th>
                                     <th className="pb-3">Device</th>
@@ -334,12 +334,12 @@ export default function Dashboard() {
                                     <tr><td colSpan="4" className="py-4 text-center text-brand-muted">No data available.</td></tr>
                                 ) : (
                                     recentInquiries.map((inq, i) => (
-                                        <tr key={inq.id || i} className="border-b border-white/5 last:border-0 hover:bg-white/5 transition-colors">
+                                        <tr key={inq.id || i} className="border-b border-zinc-200 last:border-0 hover:bg-zinc-100 transition-colors">
                                             <td className="py-3 pl-2 text-brand-text font-medium">{inq.source?.page}</td>
                                             <td className="py-3 text-brand-muted uppercase">{inq.customer?.language}</td>
                                             <td className="py-3 text-brand-muted capitalize">{inq.source?.device}</td>
                                             <td className="py-3 text-right pr-2">
-                                                <span className="text-xs bg-green-500/10 text-green-400 px-2 py-1 rounded">Clicked</span>
+                                                <span className="text-xs bg-green-500/10 text-green-700 px-2 py-1 rounded">Clicked</span>
                                             </td>
                                         </tr>
                                     ))
@@ -349,9 +349,9 @@ export default function Dashboard() {
                     </div>
                 </div>
 
-                <div className="p-6 rounded-2xl bg-brand-surface/80 backdrop-blur-md border border-white/5 shadow-xl">
+                <div className="p-6 rounded-2xl bg-brand-surface border border-zinc-200 shadow-sm">
                     <h2 className="text-xl font-semibold mb-4 text-brand-text">Insights</h2>
-                    <div className="p-4 bg-brand-bg/50 rounded-xl border border-white/5">
+                    <div className="p-4 bg-brand-bg/50 rounded-xl border border-zinc-200">
                         <p className="text-sm text-brand-muted mb-2">💡 <strong>Tip:</strong></p>
                         <p className="text-xs text-brand-text/80 leading-relaxed">
                             Data updates in real-time. Visitor counts are unique per day/device.

@@ -118,9 +118,9 @@ export default function Profile() {
 
             <div className="grid gap-8 md:grid-cols-2">
                 {/* Profile Information Card */}
-                <div className="bg-brand-surface/80 backdrop-blur-md border border-white/5 rounded-2xl p-6 shadow-xl h-fit">
+                <div className="bg-brand-surface border border-zinc-200 rounded-2xl p-6 shadow-sm h-fit">
                     <h2 className="text-xl font-semibold text-brand-text mb-6 flex items-center gap-2">
-                        <FaUser className="text-brand-gold" /> Personal Information
+                        <FaUser className="text-brand-accent" /> Personal Information
                     </h2>
 
                     <form onSubmit={handleNameUpdate} className="space-y-4">
@@ -130,9 +130,9 @@ export default function Profile() {
                                 type="email"
                                 value={user?.email || ''}
                                 disabled
-                                className="w-full bg-black/40 border border-white/5 rounded-lg px-3 py-2 text-brand-muted cursor-not-allowed"
+                                className="w-full bg-zinc-100 border border-zinc-200 rounded-lg px-3 py-3 text-brand-muted cursor-not-allowed"
                             />
-                            <p className="text-xs text-brand-muted/50 mt-1">Email cannot be changed.</p>
+                            <p className="text-xs text-brand-muted mt-1">Email cannot be changed.</p>
                         </div>
 
                         <div>
@@ -141,7 +141,7 @@ export default function Profile() {
                                 type="text"
                                 value={displayName}
                                 onChange={(e) => setDisplayName(e.target.value)}
-                                className="w-full bg-black/20 border border-white/10 rounded-lg px-3 py-2 text-brand-text focus:border-brand-gold outline-none transition-colors"
+                                className="w-full bg-zinc-50 border border-zinc-300 rounded-lg px-3 py-3 text-brand-text focus:border-brand-accent outline-none transition-colors"
                             />
                         </div>
 
@@ -149,7 +149,7 @@ export default function Profile() {
                             <button
                                 type="submit"
                                 disabled={updatingName}
-                                className="w-full bg-brand-gold hover:bg-yellow-600 text-black font-bold py-2 px-4 rounded-lg flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
+                                className="w-full bg-brand-accent hover:bg-brand-accent-light text-brand-bg font-bold min-h-[44px] px-4 rounded-lg flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
                             >
                                 {updatingName ? <FaSpinner className="animate-spin" /> : <><FaSave /> Update Profile</>}
                             </button>
@@ -158,9 +158,9 @@ export default function Profile() {
                 </div>
 
                 {/* Change Password Card */}
-                <div className="bg-brand-surface/80 backdrop-blur-md border border-white/5 rounded-2xl p-6 shadow-xl h-fit">
+                <div className="bg-brand-surface border border-zinc-200 rounded-2xl p-6 shadow-sm h-fit">
                     <h2 className="text-xl font-semibold text-brand-text mb-6 flex items-center gap-2">
-                        <FaLock className="text-brand-gold" /> Security
+                        <FaLock className="text-brand-accent" /> Security
                     </h2>
 
                     <form onSubmit={handlePasswordChange} className="space-y-4">
@@ -172,14 +172,14 @@ export default function Profile() {
                                     type="password"
                                     value={passwords.current}
                                     onChange={(e) => setPasswords({ ...passwords, current: e.target.value })}
-                                    className="w-full bg-black/20 border border-white/10 rounded-lg pl-10 pr-3 py-2 text-brand-text focus:border-brand-gold outline-none transition-colors"
+                                    className="w-full bg-zinc-50 border border-zinc-300 rounded-lg pl-10 pr-3 py-3 text-brand-text focus:border-brand-accent outline-none transition-colors"
                                     placeholder="Enter current password"
                                     required
                                 />
                             </div>
                         </div>
 
-                        <div className="pt-2 border-t border-white/5"></div>
+                        <div className="pt-2 border-t border-zinc-200"></div>
 
                         <div>
                             <label className="block text-sm text-brand-muted mb-1">New Password</label>
@@ -187,7 +187,7 @@ export default function Profile() {
                                 type="password"
                                 value={passwords.new}
                                 onChange={(e) => setPasswords({ ...passwords, new: e.target.value })}
-                                className="w-full bg-black/20 border border-white/10 rounded-lg px-3 py-2 text-brand-text focus:border-brand-gold outline-none transition-colors"
+                                className="w-full bg-zinc-50 border border-zinc-300 rounded-lg px-3 py-3 text-brand-text focus:border-brand-accent outline-none transition-colors"
                                 placeholder="Min. 6 characters"
                                 required
                             />
@@ -199,7 +199,7 @@ export default function Profile() {
                                 type="password"
                                 value={passwords.confirm}
                                 onChange={(e) => setPasswords({ ...passwords, confirm: e.target.value })}
-                                className="w-full bg-black/20 border border-white/10 rounded-lg px-3 py-2 text-brand-text focus:border-brand-gold outline-none transition-colors"
+                                className="w-full bg-zinc-50 border border-zinc-300 rounded-lg px-3 py-3 text-brand-text focus:border-brand-accent outline-none transition-colors"
                                 placeholder="Re-enter new password"
                                 required
                             />
@@ -209,7 +209,7 @@ export default function Profile() {
                             <button
                                 type="submit"
                                 disabled={updatingPassword}
-                                className="w-full bg-white/5 hover:bg-white/10 text-brand-text font-bold py-2 px-4 rounded-lg flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
+                                className="w-full bg-zinc-100 hover:bg-zinc-200 text-brand-text font-bold min-h-[44px] px-4 rounded-lg flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
                             >
                                 {updatingPassword ? <FaSpinner className="animate-spin" /> : <><FaLock /> Change Password</>}
                             </button>

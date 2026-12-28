@@ -103,6 +103,28 @@ service cloud.firestore {
       allow update: if isToday() && validCount(request.resource.data, resource.data.visitors);
     }
 
+    match /visits/{id} {
+      // One record per anonymous visit. Nothing in it links two visits to the same person.
+      function validVisit(d) {
+        return d.keys().hasOnly(['startedAt', 'lastActiveAt', 'prev', 'device', 'browser', 'country', 'whatsapp'])
+          && d.startedAt == request.time
+          && d.lastActiveAt == request.time
+          && d.prev is string && d.prev.matches('^([0-9]{4}-[0-9]{2}-[0-9]{2})?$')
+          && d.device in ['mobile', 'tablet', 'desktop']
+          && d.browser in ['chrome', 'safari', 'edge', 'samsung', 'firefox', 'opera', 'other']
+          && d.country is string && d.country.matches('^([A-Z]{2}|unknown)$')
+          && d.whatsapp in [0, 1];
+      }
+      allow create: if validVisit(request.resource.data);
+      // An open visit may only stay active or add one WhatsApp click at a time.
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastActiveAt', 'whatsapp'])
+        && resource.data.lastActiveAt > request.time - duration.value(1, 'h')
+        && request.resource.data.lastActiveAt == request.time
+        && request.resource.data.whatsapp - resource.data.whatsapp in [0, 1];
+      allow read: if can('dashboard');
+      allow delete: if can('dashboard') && resource.data.startedAt < request.time - duration.value(90, 'd');
+    }
+
     match /service_cards/{id} {
       allow read: if can('dashboard');
     }

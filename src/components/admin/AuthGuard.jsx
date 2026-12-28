@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { onAuthStateChanged } from "firebase/auth";
 import { auth, db } from "@/lib/firebase";
+import { markStaffBrowser } from "@/lib/tracking";
 import { useNavigate, useLocation } from "react-router-dom";
 import { doc, onSnapshot } from "firebase/firestore";
 
@@ -63,6 +64,7 @@ export default function AuthGuard({ children }) {
                             navigate("/admin/login");
                         } else {
                             // User exists
+                            markStaffBrowser();
                             if (location.pathname === "/admin/login") navigate("/admin");
                             setUser(currentUser);
                         }
@@ -94,8 +96,8 @@ export default function AuthGuard({ children }) {
 
     if (loading) {
         return (
-            <div className="flex h-screen items-center justify-center bg-gray-900">
-                <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-yellow-500"></div>
+            <div className="flex h-screen items-center justify-center bg-brand-bg">
+                <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-brand-accent"></div>
             </div>
         );
     }
